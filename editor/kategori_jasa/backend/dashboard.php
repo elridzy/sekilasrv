@@ -45,8 +45,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['reset_kunjungan'])) {
         'id' => $idReset
     ]);
 
-    // kembali ke halaman dan membuka pop-up statistik
-    header('Location: dashboard.php?statistik=1');
+    // kembali ke halaman daftar kategori
+    header('Location: dashboard.php');
     exit;
 }
 
@@ -136,14 +136,8 @@ function e($nilai)
             <!-- sidebar pengelolaan kategori jasa -->
             <aside class="management-sidebar">
 
-                <div class="sidebar-header">
-
-                    <h1 class="title">Kelola Kategori Jasa</h1>
-
-                </div>
-
-                <!-- bagian form kategori jasa -->
-                <div class="management-layout">
+                <!-- form kategori jasa -->
+                <div class="management-layout" id="managementLayout">
 
                     <div class="management-left">
 
@@ -169,17 +163,17 @@ function e($nilai)
                                         required
                                     >
 
-                                    <!-- tombol batal edit -->
-                                    <a href="dashboard.php" class="cancel-edit-btn">
-                                        Batal Edit
-                                    </a>
-
                                 </div>
 
                                 <!-- tombol simpan perubahan -->
                                 <button type="submit" class="submit-btn">
                                     Simpan Perubahan
                                 </button>
+
+                                <!-- tombol batal edit -->
+                                <a href="dashboard.php" class="cancel-edit-btn">
+                                    Batal Edit
+                                </a>
 
                             </form>
 
@@ -218,6 +212,22 @@ function e($nilai)
                 <div class="management-right">
 
                     <a
+                        href="#kategori"
+                        class="statistics-btn active"
+                        id="btnKategori"
+                    >
+                        Daftar Kategori Jasa
+                    </a>
+
+                    <a
+                        href="#statistik"
+                        class="statistics-btn"
+                        id="btnStatistik"
+                    >
+                        Lihat Statistik Kunjungan
+                    </a>
+
+                    <a
                         href="../../../customer/backend/kategori_jasa.php"
                         class="back-btn"
                         target="_blank"
@@ -226,25 +236,20 @@ function e($nilai)
                         Cek Halaman Customer
                     </a>
 
-                    <button
-                        type="button"
-                        class="statistics-btn"
-                        id="openStatistics"
-                    >
-                        Lihat Statistik Kunjungan
-                    </button>
-
                 </div>
 
             </aside>
 
-            <!-- bagian utama daftar kategori jasa -->
+            <!-- bagian utama halaman -->
             <main class="main-content">
 
                 <div class="category-card">
 
-                    <!-- menampilkan daftar kategori jasa -->
-                    <div class="category-list" id="categoryList">
+                    <!-- tampilan daftar kategori jasa -->
+                    <div
+                        class="category-list"
+                        id="categoryList"
+                    >
 
                         <!-- judul dan pencarian kategori jasa -->
                         <div class="category-list-header">
@@ -274,22 +279,13 @@ function e($nilai)
 
                             <div class="category-items" id="categoryItems">
 
-                                <?php $nomor = 1; ?>
-
                                 <?php foreach ($daftarKategori as $kategori): ?>
 
                                     <!-- kartu kategori jasa -->
-                                    <div
-                                        class="category-item"
-                                        data-nomor="<?= $nomor ?>"
-                                    >
+                                    <div class="category-item">
 
                                         <!-- informasi kategori jasa -->
                                         <div class="category-info">
-
-                                            <span class="category-number">
-                                                <?= $nomor ?>.
-                                            </span>
 
                                             <p class="category-name">
                                                 <?= e($kategori['nama_kategori']) ?>
@@ -340,8 +336,6 @@ function e($nilai)
 
                                     </div>
 
-                                    <?php $nomor++; ?>
-
                                 <?php endforeach; ?>
 
                             </div>
@@ -357,6 +351,106 @@ function e($nilai)
 
                     </div>
 
+                    <!-- tampilan statistik kunjungan -->
+                    <div
+                        class="statistics-page"
+                        id="statisticsPage"
+                        hidden
+                    >
+
+                        <div class="statistics-header">
+
+                            <h2>Statistik Kunjungan</h2>
+
+                        </div>
+
+                        <?php if (!empty($daftarKategori)): ?>
+
+                            <!-- pilihan pengurutan statistik -->
+                            <div class="statistics-sort">
+
+                                <select id="sortStatistics">
+
+                                    <option value="default">Default</option>
+                                    <option value="highest">Kunjungan Terbanyak</option>
+                                    <option value="lowest">Kunjungan Terdikit</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- daftar statistik -->
+                            <div class="statistics-list" id="statisticsList">
+
+                                <?php foreach ($daftarKategori as $kategori): ?>
+
+                                    <!-- informasi kunjungan setiap kategori -->
+                                    <div
+                                        class="statistics-item"
+                                        data-jumlah="<?= (int) $kategori['jumlah_kunjungan'] ?>"
+                                        data-id="<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                    >
+
+                                        <div class="statistics-info">
+
+                                            <p class="statistics-name">
+                                                <?= e($kategori['nama_kategori']) ?>
+                                            </p>
+
+                                            <span class="statistics-count">
+                                                <?= (int) $kategori['jumlah_kunjungan'] ?> kunjungan
+                                            </span>
+
+                                        </div>
+
+                                        <!-- form reset kunjungan kategori -->
+                                        <form
+                                            action="dashboard.php"
+                                            method="POST"
+                                            class="reset-statistics-form"
+                                            onsubmit="return confirm('Apakah anda ingin mereset statistik kunjungan ini?')"
+                                        >
+
+                                            <input
+                                                type="hidden"
+                                                name="csrf_token"
+                                                value="<?= e($_SESSION['csrf_token']) ?>"
+                                            >
+
+                                            <input
+                                                type="hidden"
+                                                name="id_kategori_jasa"
+                                                value="<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                            >
+
+                                            <button
+                                                type="submit"
+                                                name="reset_kunjungan"
+                                                value="1"
+                                                class="reset-statistics-btn"
+                                            >
+                                                Reset Kunjungan
+                                            </button>
+
+                                        </form>
+
+                                    </div>
+
+                                <?php endforeach; ?>
+
+                            </div>
+
+                        <?php else: ?>
+
+                            <!-- pesan jika belum ada kategori -->
+                            <p class="empty-message">
+                                Belum ada statistik kunjungan.
+                            </p>
+
+                        <?php endif; ?>
+
+                    </div>
+
                 </div>
 
             </main>
@@ -365,231 +459,118 @@ function e($nilai)
 
     </div>
 
-    <!-- pop-up statistik kunjungan kategori jasa -->
-    <dialog class="statistics-modal" id="statisticsModal">
-
-        <!-- tombol tutup pop-up -->
-        <button
-            type="button"
-            class="statistics-close"
-            id="closeStatistics"
-            aria-label="Tutup statistik"
-        >
-            &times;
-        </button>
-
-        <div class="statistics-header">
-
-            <h2>Statistik Kunjungan</h2>
-
-        </div>
-
-        <div class="statistics-content">
-
-            <?php if (!empty($daftarKategori)): ?>
-
-                <!-- pilihan pengurutan statistik -->
-                <div class="statistics-sort">
-
-                    <select id="sortStatistics">
-
-                        <option value="default">Default</option>
-                        <option value="highest">Kunjungan Terbanyak</option>
-                        <option value="lowest">Kunjungan Terdikit</option>
-
-                    </select>
-
-                </div>
-
-                <div class="statistics-list" id="statisticsList">
-
-                    <?php $nomorStatistik = 0; ?>
-
-                    <?php foreach ($daftarKategori as $kategori): ?>
-
-                        <!-- informasi kunjungan setiap kategori -->
-                        <div
-                            class="statistics-item"
-                            data-jumlah="<?= (int) $kategori['jumlah_kunjungan'] ?>"
-                            data-urutan="<?= $nomorStatistik ?>"
-                        >
-
-                            <div class="statistics-info">
-
-                                <p class="statistics-name">
-                                    <?= e($kategori['nama_kategori']) ?>
-                                </p>
-
-                                <span class="statistics-count">
-                                    <?= (int) $kategori['jumlah_kunjungan'] ?> kunjungan
-                                </span>
-
-                            </div>
-
-                            <!-- form reset kunjungan kategori -->
-                            <form
-                                action="dashboard.php"
-                                method="POST"
-                                class="reset-statistics-form"
-                                onsubmit="return confirm('Apakah anda ingin mereset statistik kunjungan ini?')"
-                            >
-
-                                <input
-                                    type="hidden"
-                                    name="csrf_token"
-                                    value="<?= e($_SESSION['csrf_token']) ?>"
-                                >
-
-                                <input
-                                    type="hidden"
-                                    name="id_kategori_jasa"
-                                    value="<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                >
-
-                                <button
-                                    type="submit"
-                                    name="reset_kunjungan"
-                                    value="1"
-                                    class="reset-statistics-btn"
-                                >
-                                    Reset Kunjungan
-                                </button>
-
-                            </form>
-
-                        </div>
-
-                        <?php $nomorStatistik++; ?>
-
-                    <?php endforeach; ?>
-
-                </div>
-
-            <?php else: ?>
-
-                <!-- pesan jika belum ada kategori -->
-                <p class="statistics-empty">
-                    Belum ada statistik kunjungan.
-                </p>
-
-            <?php endif; ?>
-
-        </div>
-
-    </dialog>
-
-    <!-- fitur pencarian dan pop-up statistik -->
+    <!-- fitur navigasi, pencarian, dan pengurutan statistik -->
     <script>
 
-        // mengambil elemen halaman
+        // mengambil elemen tampilan
+        const categoryList = document.getElementById('categoryList');
+        const statisticsPage = document.getElementById('statisticsPage');
+        const managementLayout = document.getElementById('managementLayout');
+        const managementRight = document.querySelector('.management-right');
+
+        const btnKategori = document.getElementById('btnKategori');
+        const btnStatistik = document.getElementById('btnStatistik');
+
+        // mengganti tampilan daftar kategori dan statistik
+        function gantiTampilan(halaman) {
+
+            // menampilkan daftar kategori
+            if (halaman === 'kategori') {
+
+                categoryList.hidden = false;
+                statisticsPage.hidden = true;
+                managementLayout.hidden = false;
+
+                btnKategori.classList.add('active');
+                btnStatistik.classList.remove('active');
+
+                // mengembalikan garis atas navigasi
+                managementRight.classList.remove('statistics-mode');
+
+            }
+
+            // menampilkan statistik
+            else {
+
+                categoryList.hidden = true;
+                statisticsPage.hidden = false;
+                managementLayout.hidden = true;
+
+                btnKategori.classList.remove('active');
+                btnStatistik.classList.add('active');
+
+                // menghilangkan garis atas navigasi
+                managementRight.classList.add('statistics-mode');
+
+            }
+
+        }
+
+        // navigasi daftar kategori
+        btnKategori.addEventListener('click', function (event) {
+
+            event.preventDefault();
+            gantiTampilan('kategori');
+
+        });
+
+        // navigasi statistik
+        btnStatistik.addEventListener('click', function (event) {
+
+            event.preventDefault();
+            gantiTampilan('statistik');
+
+        });
+
+        // mengambil elemen pencarian kategori
         const searchKategori = document.getElementById('searchKategori');
         const categoryItems = document.getElementById('categoryItems');
         const searchEmpty = document.getElementById('searchEmpty');
-        const contentContainer = document.querySelector('.content-container');
 
-        // menjalankan pencarian kategori
-        if (searchKategori && categoryItems && searchEmpty && contentContainer) {
+        // menjalankan pencarian berdasarkan nama kategori
+        if (searchKategori && categoryItems && searchEmpty) {
+
+            // menyimpan seluruh kategori dalam urutan awal
+            const daftarItemAwal = Array.from(
+                categoryItems.querySelectorAll('.category-item')
+            );
+
+            // menyimpan tinggi awal daftar kategori
+            const tinggiAwal = categoryItems.offsetHeight;
+            categoryItems.style.minHeight = tinggiAwal + 'px';
 
             searchKategori.addEventListener('input', function () {
-
-                // menyimpan posisi halaman sebelum hasil pencarian berubah
-                const posisiSebelum = contentContainer.getBoundingClientRect().top;
 
                 // mengambil kata kunci pencarian
                 const kataKunci = this.value.toLowerCase().trim();
 
-                // mengambil seluruh item kategori
-                const daftarItem = categoryItems.querySelectorAll('.category-item');
+                // menghitung jumlah kategori yang cocok
+                let jumlahCocok = 0;
 
-                // menentukan jumlah kategori yang ditemukan
-                let jumlahDitemukan = 0;
+                // memeriksa setiap kategori tanpa mengubah urutannya
+                daftarItemAwal.forEach(function (item) {
 
-                // memeriksa setiap kategori
-                daftarItem.forEach(function (item) {
-
-                    // mengambil nomor urutan kategori
-                    const nomorKategori = item.dataset.nomor;
-
-                    // mengambil nama kategori
                     const namaKategori = item
                         .querySelector('.category-name')
                         .textContent
                         .toLowerCase()
                         .trim();
 
-                    // mencocokkan nomor atau nama kategori
-                    const cocokNomor = nomorKategori === kataKunci;
-                    const cocokNama = namaKategori.includes(kataKunci);
+                    // memeriksa kecocokan nama kategori
+                    const cocok = namaKategori.includes(kataKunci);
 
-                    // menampilkan kategori yang sesuai
-                    if (cocokNomor || cocokNama) {
+                    // menyembunyikan kategori yang tidak cocok
+                    item.hidden = !cocok;
 
-                        item.style.display = '';
-                        jumlahDitemukan++;
-
-                    } else {
-
-                        item.style.display = 'none';
-
+                    if (cocok) {
+                        jumlahCocok++;
                     }
 
                 });
 
-                // menampilkan atau menyembunyikan daftar kategori
-                categoryItems.style.display = jumlahDitemukan > 0 ? 'flex' : 'none';
-
                 // menampilkan pesan jika kategori tidak ditemukan
-                searchEmpty.hidden = jumlahDitemukan > 0;
+                searchEmpty.hidden = jumlahCocok > 0;
 
-                // mempertahankan posisi halaman setelah pencarian
-                requestAnimationFrame(function () {
-
-                    const posisiSekarang = contentContainer.getBoundingClientRect().top;
-                    const selisihPosisi = posisiSebelum - posisiSekarang;
-
-                    // mengambil posisi transformasi sebelumnya
-                    const transformSebelumnya = new DOMMatrixReadOnly(
-                        getComputedStyle(contentContainer).transform
-                    ).m42;
-
-                    // menyesuaikan posisi tanpa mengubah tinggi elemen
-                    contentContainer.style.transform =
-                        `translateY(${transformSebelumnya + selisihPosisi}px)`;
-
-                });
-
-            });
-
-        }
-
-        // mengambil elemen pop-up statistik
-        const statisticsModal = document.getElementById('statisticsModal');
-        const openStatistics = document.getElementById('openStatistics');
-        const closeStatistics = document.getElementById('closeStatistics');
-
-        // membuka pop-up statistik
-        if (openStatistics && statisticsModal) {
-
-            openStatistics.addEventListener('click', function () {
-                statisticsModal.showModal();
-            });
-
-        }
-
-        // menutup pop-up melalui tombol x
-        if (closeStatistics && statisticsModal) {
-
-            closeStatistics.addEventListener('click', function () {
-                statisticsModal.close();
-            });
-
-        }
-
-        // mencegah pop-up tertutup melalui tombol esc
-        if (statisticsModal) {
-
-            statisticsModal.addEventListener('cancel', function (event) {
-                event.preventDefault();
             });
 
         }
@@ -617,18 +598,18 @@ function e($nilai)
                     const jumlahA = Number(a.dataset.jumlah);
                     const jumlahB = Number(b.dataset.jumlah);
 
-                    const urutanA = Number(a.dataset.urutan);
-                    const urutanB = Number(b.dataset.urutan);
+                    const idA = Number(a.dataset.id);
+                    const idB = Number(b.dataset.id);
 
                     if (pilihan === 'highest') {
-                        return jumlahB - jumlahA || urutanA - urutanB;
+                        return jumlahB - jumlahA || idA - idB;
                     }
 
                     if (pilihan === 'lowest') {
-                        return jumlahA - jumlahB || urutanA - urutanB;
+                        return jumlahA - jumlahB || idA - idB;
                     }
 
-                    return urutanA - urutanB;
+                    return idA - idB;
 
                 });
 
@@ -638,18 +619,6 @@ function e($nilai)
                 });
 
             });
-
-        }
-
-        // membuka kembali pop-up setelah reset kunjungan
-        const parameterUrl = new URLSearchParams(window.location.search);
-
-        if (parameterUrl.get('statistik') === '1' && statisticsModal) {
-
-            statisticsModal.showModal();
-
-            // membersihkan parameter url
-            window.history.replaceState({}, document.title, window.location.pathname);
 
         }
 

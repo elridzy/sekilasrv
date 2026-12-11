@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Pilih Peran</title>
+    <title>Beranda</title>
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="../frontend/beranda.css">
