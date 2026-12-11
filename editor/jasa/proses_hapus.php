@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa session editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // memeriksa metode pengiriman data
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -31,25 +31,25 @@ if (
 $id_editor = $_SESSION['id_editor'];
 
 // mengambil id jasa dan id kategori jasa dari form
-$id_detail_jasa = (int) ($_POST['id_detail_jasa'] ?? 0);
+$id_jasa = (int) ($_POST['id_jasa'] ?? 0);
 $id_kategori_jasa = (int) ($_POST['id_kategori_jasa'] ?? 0);
 
 // memeriksa validitas id jasa dan id kategori jasa
-if ($id_detail_jasa <= 0 || $id_kategori_jasa <= 0) {
+if ($id_jasa <= 0 || $id_kategori_jasa <= 0) {
     exit('Data tidak valid.');
 }
 
 // mengambil data jasa berdasarkan kepemilikan editor
 $stmt = $pdo->prepare("
-    select id_detail_jasa, gambar_portofolio
-    from detail_jasa
-    where id_detail_jasa = ?
+    select id_jasa, portofolio
+    from jasa
+    where id_jasa = ?
     and id_editor = ?
     and id_kategori_jasa = ?
 ");
 
 $stmt->execute([
-    $id_detail_jasa,
+    $id_jasa,
     $id_editor,
     $id_kategori_jasa
 ]);
@@ -62,7 +62,7 @@ if (!$jasa) {
 }
 
 // mengambil path gambar sebelum data jasa dihapus
-$gambar = $jasa['gambar_portofolio'];
+$gambar = $jasa['portofolio'];
 
 try {
 
@@ -71,14 +71,14 @@ try {
 
     // menghapus data jasa berdasarkan kepemilikan editor
     $stmt = $pdo->prepare("
-        delete from detail_jasa
-        where id_detail_jasa = ?
+        delete from jasa
+        where id_jasa = ?
         and id_editor = ?
         and id_kategori_jasa = ?
     ");
 
     $stmt->execute([
-        $id_detail_jasa,
+        $id_jasa,
         $id_editor,
         $id_kategori_jasa
     ]);
@@ -95,14 +95,14 @@ try {
     if (!empty($gambar)) {
 
         // menentukan lokasi folder gambar yang benar
-        $folder_gambar = dirname(__DIR__, 2) . '/gambar_portofolio/';
+        $folder_gambar = dirname(__DIR__, 2) . '/editor/portofolio/';
 
         // mengambil nama file dari path gambar
         $nama_file = basename(str_replace('\\', '/', $gambar));
 
         // memastikan gambar berasal dari folder portofolio
         if (
-            str_starts_with($gambar, 'editor/gambar_portofolio/') &&
+            str_starts_with($gambar, 'editor/portofolio/') &&
             $nama_file !== ''
         ) {
             $lokasi_file = $folder_gambar . $nama_file;

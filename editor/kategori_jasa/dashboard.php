@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa status login editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // membuat token csrf
 if (empty($_SESSION['csrf_token'])) {
@@ -121,7 +121,7 @@ function e($nilai)
     <title>Kelola Kategori Jasa</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/dashboard.css">
+    <link rel="stylesheet" href="dashboard.css">
 
 </head>
 
@@ -228,7 +228,7 @@ function e($nilai)
                     </a>
 
                     <a
-                        href="../../../customer/backend/kategori_jasa.php"
+                        href="../../customer/kategori_jasa.php"
                         class="back-btn"
                         target="_blank"
                         rel="noopener noreferrer"
@@ -297,7 +297,7 @@ function e($nilai)
                                         <div class="category-actions">
 
                                             <a
-                                                href="../../detail_jasa/backend/dashboard.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                href="../jasa/dashboard.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
                                                 class="manage-btn"
                                             >
                                                 Kelola Jasa

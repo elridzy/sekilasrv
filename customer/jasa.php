@@ -1,7 +1,7 @@
 <?php
 
 // menghubungkan database
-require_once '../../database/db_koneksi.php';
+require_once '../database/db_koneksi.php';
 
 // fungsi untuk mengamankan output
 function e($nilai)
@@ -68,15 +68,15 @@ $username_ig = ltrim(trim($editor['username_ig'] ?? ''), '@');
 // mengambil data jasa berdasarkan kategori
 $stmt = $pdo->prepare("
     select
-        id_detail_jasa,
+        id_jasa,
         nama_jasa,
         deskripsi_jasa,
         harga_jasa,
         estimasi_pengerjaan,
-        gambar_portofolio
-    from detail_jasa
+        portofolio
+    from jasa
     where id_kategori_jasa = ?
-    order by id_detail_jasa desc
+    order by id_jasa desc
 ");
 
 $stmt->execute([$id_kategori_jasa]);
@@ -96,7 +96,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Katalog Jasa</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/detail_jasa.css">
+    <link rel="stylesheet" href="jasa.css">
 
 </head>
 
@@ -256,12 +256,12 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <!-- gambar portofolio jasa -->
                                 <div class="portfolio-section">
 
-                                    <?php if (!empty($jasa['gambar_portofolio'])): ?>
+                                    <?php if (!empty($jasa['portofolio'])): ?>
 
                                         <div class="portfolio-list">
 
                                             <img
-                                                src="../../<?= e($jasa['gambar_portofolio']) ?>"
+                                                src="../<?= e($jasa['portofolio']) ?>"
                                                 alt="Portofolio <?= e($jasa['nama_jasa']) ?>"
                                                 onclick="bukaGambar(this.src)"
                                             >

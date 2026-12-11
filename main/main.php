@@ -9,7 +9,7 @@
     <title>Beranda</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/beranda.css">
+    <link rel="stylesheet" href="main.css">
 </head>
 
 <body>
@@ -43,7 +43,7 @@
                 <div class="button-group">
 
                     <!-- tombol masuk sebagai customer -->
-                    <a href="../../customer/backend/kategori_jasa.php" class="role-btn">
+                    <a href="../customer/kategori_jasa.php" class="role-btn">
 
                         <div class="icon-wrapper" aria-hidden="true">
                             🔍
@@ -57,7 +57,7 @@
                     </a>
 
                     <!-- tombol masuk sebagai editor -->
-                    <a href="../../editor/auth/backend/login.php" class="role-btn">
+                    <a href="../editor/auth/login.php" class="role-btn">
 
                         <div class="icon-wrapper" aria-hidden="true">
                             💻

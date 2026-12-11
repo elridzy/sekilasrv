@@ -4,10 +4,12 @@ returns void
 language plpgsql
 as $$
 begin
+    -- menambah jumlah kunjungan berdasarkan id kategori jasa
     update statistik_kategori_jasa
     set jumlah_kunjungan = jumlah_kunjungan + 1
     where id_kategori_jasa = p_id_kategori_jasa;
 end;
 $$;
 
--- customer/backend/detail_jasa.php
+-- function ini dipanggil ketika customer membuka halaman jasa
+-- lokasi pemanggilan: customer/jasa.php

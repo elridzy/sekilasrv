@@ -1,4 +1,5 @@
 <?php
+
 // memulai session
 session_start();
 
@@ -7,6 +8,7 @@ session_unset();
 session_destroy();
 
 // mengarahkan kembali ke halaman beranda
-header('Location: ../../../beranda/backend/beranda.php');
+header('Location: ../../main/main.php');
 exit;
+
 ?>

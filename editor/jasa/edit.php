@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa session editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
 function e($nilai)
@@ -18,27 +18,36 @@ function e($nilai)
     return htmlspecialchars((string) $nilai, ENT_QUOTES, 'UTF-8');
 }
 
-// mengambil id kategori jasa dari url
+// mengambil id editor, id jasa, dan id kategori jasa
+$id_editor = $_SESSION['id_editor'];
+$id_jasa = (int) ($_GET['id'] ?? 0);
 $id_kategori_jasa = (int) ($_GET['id_kategori_jasa'] ?? 0);
 
-// memeriksa validitas id kategori jasa
-if ($id_kategori_jasa <= 0) {
-    die('Kategori jasa tidak valid.');
+// memeriksa validitas id jasa dan kategori
+if ($id_jasa <= 0 || $id_kategori_jasa <= 0) {
+    die('Data jasa tidak valid.');
 }
 
-// mengambil nama kategori jasa dari database
+// mengambil data jasa berdasarkan id jasa, editor, dan kategori
 $stmt = $pdo->prepare("
-    select nama_kategori
-    from kategori_jasa
-    where id_kategori_jasa = ?
+    select *
+    from jasa
+    where id_jasa = ?
+    and id_editor = ?
+    and id_kategori_jasa = ?
 ");
 
-$stmt->execute([$id_kategori_jasa]);
-$kategori = $stmt->fetch(PDO::FETCH_ASSOC);
+$stmt->execute([
+    $id_jasa,
+    $id_editor,
+    $id_kategori_jasa
+]);
 
-// memeriksa keberadaan kategori jasa
-if (!$kategori) {
-    die('Kategori jasa tidak ditemukan.');
+$jasa = $stmt->fetch(PDO::FETCH_ASSOC);
+
+// memeriksa keberadaan data jasa
+if (!$jasa) {
+    die('Data jasa tidak ditemukan.');
 }
 
 // membuat token csrf jika belum tersedia
@@ -46,11 +55,10 @@ if (empty($_SESSION['csrf_token'])) {
     $_SESSION['csrf_token'] = bin2hex(random_bytes(32));
 }
 
-// mengambil data input sebelumnya jika proses tambah gagal
-$old = $_SESSION['old_jasa'] ?? [];
-
-// membersihkan data sementara dari session
-unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
+// menyiapkan path gambar jasa yang tersimpan
+$gambar_awal = !empty($jasa['portofolio'])
+    ? '../../' . $jasa['portofolio']
+    : '';
 
 ?>
 
@@ -59,14 +67,14 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
 <head>
 
-    <!-- mengatur karakter dan tampilan halaman -->
+    <!-- pengaturan dasar halaman -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Tambah Jasa</title>
+    <title>Edit Jasa</title>
 
-    <!-- menghubungkan halaman dengan file css -->
-    <link rel="stylesheet" href="../frontend/tambah.css">
+    <!-- menghubungkan file css -->
+    <link rel="stylesheet" href="edit.css">
 
 </head>
 
@@ -75,18 +83,25 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
     <!-- container utama halaman -->
     <div class="container">
 
-        <!-- kartu form tambah jasa -->
+        <!-- kartu form edit jasa -->
         <div class="form-card">
 
-            <!-- bagian judul form -->
+            <!-- header form edit jasa -->
             <div class="form-header">
 
-                <h1>Tambah Jasa</h1>
+                <h1>Edit Jasa</h1>
 
             </div>
 
-            <!-- form untuk menambahkan data jasa -->
-            <form action="proses_tambah.php" method="POST" enctype="multipart/form-data">
+            <!-- form untuk mengubah data jasa -->
+            <form action="proses_edit.php" method="POST" enctype="multipart/form-data">
+
+                <!-- menyimpan id jasa -->
+                <input
+                    type="hidden"
+                    name="id_jasa"
+                    value="<?= $id_jasa ?>"
+                >
 
                 <!-- menyimpan id kategori jasa -->
                 <input
@@ -102,13 +117,13 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                     value="<?= e($_SESSION['csrf_token']) ?>"
                 >
 
-                <!-- bagian tombol upload gambar -->
+                <!-- bagian tombol untuk mengganti gambar jasa -->
                 <div class="form-top-row">
 
                     <div class="form-group upload-group">
 
                         <label for="gambar" class="upload-btn">
-                            Upload Portofolio
+                            Ganti Portofolio
                         </label>
 
                         <input
@@ -116,7 +131,6 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                             id="gambar"
                             name="gambar"
                             accept=".jpg,.jpeg,.png,image/jpeg,image/png"
-                            required
                             hidden
                         >
 
@@ -124,24 +138,32 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 </div>
 
-                <!-- menampilkan informasi format dan ukuran gambar -->
+                <!-- informasi format dan ukuran maksimal gambar -->
                 <small class="upload-info">
                     Format JPG, JPEG, dan PNG. Maksimal 5 MB.
                 </small>
 
-                <!-- menampilkan preview gambar yang dipilih -->
-                <div class="portfolio-list" id="preview-container" style="display: none;">
+                <!-- preview gambar jasa -->
+                <div class="portfolio-list" id="preview-container">
 
                     <img
-                        src=""
-                        alt="Preview Portofolio"
-                        id="preview-image"
+                        src="<?= e($gambar_awal) ?>"
+                        alt="Portofolio <?= e($jasa['nama_jasa']) ?>"
                         class="preview-image"
+                        id="preview-image"
+                        style="<?= $gambar_awal ? '' : 'display: none;' ?>"
                     >
+
+                    <p
+                        id="gambar-kosong"
+                        style="<?= $gambar_awal ? 'display: none;' : '' ?>"
+                    >
+                        Belum ada gambar portofolio.
+                    </p>
 
                 </div>
 
-                <!-- input nama jasa -->
+                <!-- input untuk mengubah nama jasa -->
                 <div class="form-group">
 
                     <input
@@ -149,42 +171,42 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                         id="nama_jasa"
                         name="nama_jasa"
                         maxlength="100"
-                        value="<?= e($old['nama_jasa'] ?? '') ?>"
+                        value="<?= e($jasa['nama_jasa']) ?>"
                         placeholder="Nama Jasa"
                         required
                     >
 
                 </div>
 
-                <!-- input harga dan estimasi pengerjaan -->
+                <!-- baris input harga dan estimasi pengerjaan -->
                 <div class="form-row">
 
-                    <!-- input harga jasa -->
-                    <div class="form-group form-row-group">
+                    <!-- input untuk mengubah harga jasa -->
+                    <div class="form-group">
 
                         <input
                             type="number"
                             id="harga"
                             name="harga"
-                            min="0"
+                            min="1"
                             max="2147483647"
                             step="1"
-                            value="<?= e($old['harga'] ?? '') ?>"
+                            value="<?= e($jasa['harga_jasa']) ?>"
                             placeholder="Harga Jasa"
                             required
                         >
 
                     </div>
 
-                    <!-- input estimasi pengerjaan -->
-                    <div class="form-group form-row-group">
+                    <!-- input untuk mengubah estimasi pengerjaan -->
+                    <div class="form-group">
 
                         <input
                             type="text"
                             id="estimasi_pengerjaan"
                             name="estimasi_pengerjaan"
                             maxlength="30"
-                            value="<?= e($old['estimasi_pengerjaan'] ?? '') ?>"
+                            value="<?= e($jasa['estimasi_pengerjaan']) ?>"
                             placeholder="Estimasi Pengerjaan"
                             required
                         >
@@ -193,7 +215,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
                 </div>
 
-                <!-- input deskripsi jasa -->
+                <!-- input untuk mengubah deskripsi jasa -->
                 <div class="form-group">
 
                     <textarea
@@ -201,15 +223,15 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                         name="deskripsi"
                         rows="5"
                         placeholder="Deskripsi Jasa (Opsional)"
-                    ><?= e($old['deskripsi'] ?? '') ?></textarea>
+                    ><?= e($jasa['deskripsi_jasa']) ?></textarea>
 
                 </div>
 
-                <!-- bagian tombol simpan jasa -->
+                <!-- tombol untuk menyimpan perubahan data jasa -->
                 <div class="form-actions">
 
                     <button type="submit" class="submit-btn">
-                        Simpan Jasa
+                        Simpan Perubahan
                     </button>
 
                 </div>
@@ -220,13 +242,13 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
     </div>
 
-    <!-- tampilan lightbox untuk memperbesar gambar -->
+    <!-- lightbox untuk menampilkan gambar dalam ukuran besar -->
     <div class="lightbox" id="lightbox">
 
-        <!-- pembungkus gambar dan tombol x -->
+        <!-- pembungkus gambar dan tombol tutup -->
         <div class="lightbox-wrapper">
 
-            <!-- bagian gambar dalam lightbox -->
+            <!-- tempat menampilkan gambar yang diperbesar -->
             <div class="lightbox-content">
 
                 <img
@@ -251,19 +273,24 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
     </div>
 
-    <!-- mengatur preview gambar dan tampilan lightbox -->
+    <!-- fitur preview gambar dan lightbox -->
     <script>
 
-        // mengambil elemen yang diperlukan dari halaman
+        // mengambil elemen yang digunakan untuk preview gambar
         const inputGambar = document.getElementById('gambar');
-        const previewContainer = document.getElementById('preview-container');
         const previewImage = document.getElementById('preview-image');
+        const gambarKosong = document.getElementById('gambar-kosong');
+
+        // mengambil elemen lightbox dan gambar yang diperbesar
         const lightbox = document.getElementById('lightbox');
         const gambarPenuh = document.getElementById('gambar-penuh');
 
+        // mengambil path gambar awal dari php
+        const gambarAwal = <?= json_encode($gambar_awal) ?>;
+
         let urlGambar = null;
 
-        // menampilkan preview ketika gambar dipilih
+        // menampilkan preview ketika gambar diganti
         inputGambar.addEventListener('change', function() {
 
             const file = this.files[0];
@@ -274,24 +301,34 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                 urlGambar = null;
             }
 
-            // menyembunyikan preview jika tidak ada gambar
+            // mengembalikan gambar awal jika tidak ada file dipilih
             if (!file) {
-                previewContainer.style.display = 'none';
-                previewImage.src = '';
+
+                previewImage.src = gambarAwal;
+                previewImage.style.display = gambarAwal ? 'block' : 'none';
+
+                gambarKosong.style.display = gambarAwal ? 'none' : 'block';
+
                 return;
             }
 
-            // membuat url sementara untuk gambar
+            // membuat url sementara untuk menampilkan gambar baru
             urlGambar = URL.createObjectURL(file);
 
             previewImage.src = urlGambar;
-            previewContainer.style.display = 'flex';
+            previewImage.style.display = 'block';
+
+            gambarKosong.style.display = 'none';
 
         });
 
-        // membuka lightbox ketika gambar preview diklik
+        // membuka lightbox ketika gambar diklik
         previewImage.addEventListener('click', function() {
-            bukaGambar(this.src);
+
+            if (this.src) {
+                bukaGambar(this.src);
+            }
+
         });
 
         // menampilkan gambar dalam ukuran besar
@@ -300,7 +337,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
             gambarPenuh.src = src;
             lightbox.style.display = 'flex';
 
-            // mencegah halaman bergulir selama lightbox terbuka
+            // mencegah halaman bergulir
             document.body.style.overflow = 'hidden';
 
         }
@@ -311,7 +348,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
             lightbox.style.display = 'none';
             gambarPenuh.removeAttribute('src');
 
-            // mengembalikan fungsi gulir halaman
+            // mengaktifkan kembali halaman agar bisa bergulir
             document.body.style.overflow = '';
 
         }
@@ -325,7 +362,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
         });
 
-        // membersihkan url gambar sementara sebelum halaman ditutup
+        // membersihkan url gambar sementara sebelum meninggalkan halaman
         window.addEventListener('beforeunload', function() {
 
             if (urlGambar) {

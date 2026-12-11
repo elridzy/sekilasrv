@@ -1,7 +1,7 @@
 <?php
 
 // menghubungkan halaman dengan database
-require_once '../../database/db_koneksi.php';
+require_once '../database/db_koneksi.php';
 
 // mengambil data kategori jasa beserta jumlah kunjungan
 try {
@@ -46,7 +46,7 @@ function e($nilai)
     <title>Kategori Jasa</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/kategori_jasa.css">
+    <link rel="stylesheet" href="kategori_jasa.css">
 
 </head>
 
@@ -154,7 +154,7 @@ function e($nilai)
                                             <div class="category-actions">
 
                                                 <a
-                                                    href="detail_jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                    href="jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
                                                     class="detail-btn"
                                                 >
                                                     Lihat Jasa

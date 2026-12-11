@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa status login editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // memastikan proses hanya dilakukan melalui method post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
@@ -18,28 +18,29 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
     exit;
 }
 
-// mengambil dan membersihkan nama kategori
-$namaKategori = trim($_POST['nama_kategori'] ?? '');
+// mengambil id kategori dari form
+$id = filter_input(
+    INPUT_POST,
+    'id_kategori_jasa',
+    FILTER_VALIDATE_INT
+);
 
-// memvalidasi nama kategori
-if (
-    $namaKategori === '' ||
-    mb_strlen($namaKategori) > 100
-) {
+// memvalidasi id kategori
+if (!$id || $id < 1) {
     header('Location: dashboard.php');
     exit;
 }
 
 try {
 
-    // menyimpan kategori jasa baru ke database
+    // menghapus kategori jasa dari database
     $query = $pdo->prepare(
-        "insert into kategori_jasa (nama_kategori)
-         values (:nama_kategori)"
+        "delete from kategori_jasa
+         where id_kategori_jasa = :id"
     );
 
     $query->execute([
-        'nama_kategori' => $namaKategori
+        'id' => $id
     ]);
 
     // kembali ke halaman pengelolaan kategori jasa

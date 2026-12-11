@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa session editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // mengarahkan kembali ke halaman tambah jika terjadi kesalahan
 function kembaliDenganError($id_kategori_jasa, $old = [])
@@ -150,8 +150,8 @@ if ($_FILES['gambar']['size'] > 5 * 1024 * 1024) {
 }
 
 // menentukan lokasi folder upload dan path penyimpanan database
-$folder_upload = __DIR__ . '/../../gambar_portofolio/';
-$folder_database = 'editor/gambar_portofolio/';
+$folder_upload = __DIR__ . '/../portofolio/';
+$folder_database = 'editor/portofolio/';
 
 // membuat folder upload jika belum tersedia
 if (!is_dir($folder_upload)) {
@@ -216,14 +216,14 @@ try {
 
     // memasukkan data jasa baru ke database
     $stmt = $pdo->prepare("
-        insert into detail_jasa (
+        insert into jasa (
             id_kategori_jasa,
             id_editor,
             nama_jasa,
             deskripsi_jasa,
             harga_jasa,
             estimasi_pengerjaan,
-            gambar_portofolio
+            portofolio
         )
         values (?, ?, ?, ?, ?, ?, ?)
     ");

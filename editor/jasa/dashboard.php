@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa session editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
 function e($nilai)
@@ -119,19 +119,19 @@ if (!$editor) {
 // mengambil seluruh data jasa berdasarkan kategori dan editor
 $stmt = $pdo->prepare("
     select
-        id_detail_jasa,
+        id_jasa,
         id_kategori_jasa,
         id_editor,
         nama_jasa,
         deskripsi_jasa,
         harga_jasa,
         estimasi_pengerjaan,
-        gambar_portofolio,
+        portofolio,
         tanggal_upload
-    from detail_jasa
+    from jasa
     where id_kategori_jasa = ?
     and id_editor = ?
-    order by id_detail_jasa desc
+    order by id_jasa desc
 ");
 
 $stmt->execute([
@@ -155,7 +155,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <title>Kelola Jasa</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/dashboard.css">
+    <link rel="stylesheet" href="dashboard.css">
 
     <!-- mengatur posisi dan ukuran tombol tutup popup -->
     <style>
@@ -304,7 +304,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 <!-- tombol untuk melihat halaman customer -->
                 <a
-                    href="../../../customer/backend/detail_jasa.php?id_kategori_jasa=<?= $id_kategori_jasa ?>"
+                    href="../../customer/jasa.php?id_kategori_jasa=<?= $id_kategori_jasa ?>"
                     class="customer-btn"
                     target="_blank"
                     rel="noopener noreferrer"
@@ -314,7 +314,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                 <!-- tombol untuk keluar dari akun editor -->
                 <a
-                    href="../../auth/backend/proses_logout.php"
+                    href="../auth/proses_logout.php"
                     class="logout-btn"
                     onclick="return confirm('Apakah anda ingin logout?')"
                 >
@@ -392,12 +392,12 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <!-- gambar portofolio jasa -->
                                 <div class="portfolio-section">
 
-                                    <?php if (!empty($jasa['gambar_portofolio'])): ?>
+                                    <?php if (!empty($jasa['portofolio'])): ?>
 
                                         <div class="portfolio-list">
 
                                             <img
-                                                src="../../../<?= e($jasa['gambar_portofolio']) ?>"
+                                                src="../../<?= e($jasa['portofolio']) ?>"
                                                 alt="Portofolio <?= e($jasa['nama_jasa']) ?>"
                                                 class="preview-image"
                                                 onclick="bukaGambar(this.src)"
@@ -470,7 +470,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                 <div class="service-actions">
 
                                     <a
-                                        href="edit.php?id=<?= (int) $jasa['id_detail_jasa'] ?>&id_kategori_jasa=<?= $id_kategori_jasa ?>"
+                                        href="edit.php?id=<?= (int) $jasa['id_jasa'] ?>&id_kategori_jasa=<?= $id_kategori_jasa ?>"
                                         class="edit-btn"
                                     >
                                         Edit
@@ -485,8 +485,8 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
                                         <input
                                             type="hidden"
-                                            name="id_detail_jasa"
-                                            value="<?= (int) $jasa['id_detail_jasa'] ?>"
+                                            name="id_jasa"
+                                            value="<?= (int) $jasa['id_jasa'] ?>"
                                         >
 
                                         <input

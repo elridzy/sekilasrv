@@ -9,7 +9,7 @@
     <title>Login Editor</title>
 
     <!-- menghubungkan file css -->
-    <link rel="stylesheet" href="../frontend/login.css">
+    <link rel="stylesheet" href="login.css">
 </head>
 
 <body>

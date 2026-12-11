@@ -5,12 +5,12 @@ session_start();
 
 // memeriksa status login editor
 if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
-    header('Location: ../../auth/backend/login.php');
+    header('Location: ../auth/login.php');
     exit;
 }
 
 // menghubungkan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // memastikan proses hanya dilakukan melalui method post
 if ($_SERVER['REQUEST_METHOD'] !== 'POST') {

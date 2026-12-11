@@ -4,6 +4,7 @@ returns trigger
 language plpgsql
 as $$
 begin
+    -- membuat data statistik untuk kategori yang baru ditambahkan
     insert into statistik_kategori_jasa (id_kategori_jasa)
     values (new.id_kategori_jasa);
     return new;
@@ -16,4 +17,4 @@ after insert on kategori_jasa
 for each row
 execute function buat_statistik_kategori();
 
--- berjalan otomatis ketika menambahkan kategori jasa yang baru melalui proses tambah kategori
+-- trigger berjalan otomatis ketika kategori jasa baru ditambahkan

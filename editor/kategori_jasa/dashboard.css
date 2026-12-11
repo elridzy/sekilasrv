@@ -239,6 +239,13 @@ a {
     border-color: #383D49;
 }
 
+/* menandai tombol navigasi yang sedang aktif */
+.statistics-btn.active {
+    background: #1877F2;
+    border-color: #1877F2;
+    color: #FFFFFF;
+}
+
 /* area utama halaman */
 .main-content {
     display: flex;

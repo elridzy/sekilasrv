@@ -14,12 +14,12 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST') {
         'status' => 'gagal',
         'pesan' => 'Metode permintaan tidak diizinkan.'
     ]);
-
+    
     exit;
 }
 
 // menghubungkan halaman dengan database
-require_once '../../../database/db_koneksi.php';
+require_once '../../database/db_koneksi.php';
 
 // mengambil data username dan password dari form
 $username = trim($_POST['username'] ?? '');
@@ -61,7 +61,7 @@ if ($editor && password_verify($password, $editor['password'])) {
     // mengirim respons berhasil dan mengarahkan ke dashboard kategori jasa
     echo json_encode([
         'status' => 'berhasil',
-        'redirect' => '../../kategori_jasa/backend/dashboard.php'
+        'redirect' => '../kategori_jasa/dashboard.php'
     ]);
 
     exit;
