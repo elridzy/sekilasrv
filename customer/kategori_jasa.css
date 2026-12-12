@@ -33,11 +33,12 @@ body {
     display: grid;
     grid-template-columns: 220px minmax(0, 460px);
     justify-content: center;
-    align-items: stretch;
+    align-items: start;
     gap: 22px;
     width: 100%;
     max-width: 760px;
-    margin: 0 auto;
+    min-width: 0;
+    margin: auto;
     padding: 24px;
     background: #1E222B;
     border: 1px solid #383D49;
@@ -95,7 +96,7 @@ body {
 .main-content {
     display: flex;
     justify-content: flex-start;
-    align-items: stretch;
+    align-items: flex-start;
     width: 100%;
     min-width: 0;
 }
@@ -203,6 +204,7 @@ body {
     flex-direction: column;
     gap: 12px;
     width: 100%;
+    min-width: 0;
 }
 
 /* mempertahankan area dan ukuran daftar kategori */
@@ -226,6 +228,7 @@ body {
     align-items: center;
     gap: 16px;
     width: 100%;
+    min-width: 0;
     min-height: 76px;
     padding: 16px;
     background: #22262F;
@@ -284,15 +287,16 @@ body {
     text-align: center;
 }
 
-/* pesan kategori kosong atau kesalahan */
+/* pesan kategori kosong, tidak ditemukan, atau statistik kosong */
 .empty-message,
+.search-empty,
 .statistics-empty {
     width: 100%;
     padding: 20px;
     background: #22262F;
     border: 1px solid #383D49;
     border-radius: 8px;
-    color: #A0A5B1;
+    color: #FFFFFF;
     font-size: 16px;
     text-align: center;
     line-height: 1.6;
@@ -312,7 +316,7 @@ body {
     display: flex;
     align-items: center;
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 /* pilihan pengurutan statistik */
@@ -347,11 +351,12 @@ body {
 /* informasi statistik */
 .statistics-info {
     display: flex;
-    flex-direction: column;
-    align-items: flex-start;
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
     flex: 1;
     min-width: 0;
-    gap: 6px;
+    gap: 16px;
 }
 
 /* nama kategori pada statistik */
@@ -371,7 +376,7 @@ body {
     color: #A0A5B1;
     font-size: 14px;
     font-weight: 600;
-    text-align: left;
+    text-align: right;
     white-space: nowrap;
 }
 
@@ -493,8 +498,12 @@ body {
     }
 
     .statistics-info {
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
         flex: 1;
         min-width: 0;
+        gap: 10px;
     }
 
     .statistics-header h2 {

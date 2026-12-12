@@ -22,7 +22,7 @@ body {
 .page-container {
     width: 100%;
     min-height: 100vh;
-    padding: 25px;
+    padding: 15px 25px;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -410,6 +410,7 @@ a {
     display: flex;
     flex-direction: column;
     width: 100%;
+    max-width: 460px;
     min-width: 0;
 }
 
@@ -418,7 +419,7 @@ a {
     display: flex;
     align-items: center;
     width: 100%;
-    margin-bottom: 16px;
+    margin-bottom: 12px;
 }
 
 /* pilihan pengurutan statistik */
