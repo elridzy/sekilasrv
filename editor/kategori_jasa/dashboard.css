@@ -419,12 +419,13 @@ a {
     display: flex;
     align-items: center;
     width: 100%;
-    margin-bottom: 12px;
+    margin-bottom: 16px;
 }
 
 /* pilihan pengurutan statistik */
 .statistics-sort {
     width: 100%;
+    margin-top: -4px;
     margin-bottom: 16px;
 }
 
