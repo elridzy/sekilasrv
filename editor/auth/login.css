@@ -77,11 +77,6 @@ body {
     transition: border-color 0.2s;
 }
 
-/* efek fokus pada kolom input */
-.form-group input:focus {
-    border-color: #1877F2;
-}
-
 /* warna teks placeholder input */
 .form-group input::placeholder {
     color: #777E8B;
@@ -102,17 +97,6 @@ body {
     font-weight: normal;
     cursor: pointer;
     transition: background-color 0.2s;
-}
-
-/* efek hover tombol login */
-.login-btn:hover:not(:disabled) {
-    background: #0F65D4;
-}
-
-/* efek fokus tombol login */
-.login-btn:focus-visible {
-    outline: 2px solid #1877F2;
-    outline-offset: 3px;
 }
 
 /* kondisi tombol ketika proses login */

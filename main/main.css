@@ -111,12 +111,6 @@ body {
     transition: background-color 0.2s, border-color 0.2s;
 }
 
-/* efek hover tombol */
-.role-btn:hover {
-    background: #22262F;
-    border-color: #1877F2;
-}
-
 /* kotak ikon */
 .icon-wrapper {
     width: 52px;

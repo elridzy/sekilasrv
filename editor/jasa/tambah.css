@@ -92,12 +92,6 @@ body {
     opacity: 1;
 }
 
-/* efek fokus input */
-.form-group input:focus,
-.form-group textarea:focus {
-    border-color: #1877F2;
-}
-
 /* menghilangkan tombol naik turun pada input angka */
 .form-group input[type="number"] {
     -moz-appearance: textfield;
@@ -154,15 +148,10 @@ body {
     font-size: 13px;
     font-weight: normal;
     cursor: pointer;
-    transition: background-color 0.2s;
 }
 
 .form-group label.upload-btn {
     font-weight: normal;
-}
-
-.upload-btn:hover {
-    background: #0F65D4;
 }
 
 /* keterangan format gambar yang dapat diunggah */
@@ -221,10 +210,6 @@ body {
     border-radius: 5px;
     border: 1px solid #383D49;
     cursor: pointer;
-}
-
-.preview-image:hover {
-    opacity: 0.85;
 }
 
 /* tampilan lightbox untuk memperbesar gambar */
@@ -291,13 +276,6 @@ body {
     cursor: pointer;
 }
 
-/* efek hover dan saat tombol x ditekan */
-.lightbox-close:hover,
-.lightbox-close:active {
-    background: #383D49;
-    border-color: #383D49;
-}
-
 /* posisi tombol simpan data jasa */
 .form-actions {
     display: flex;
@@ -317,16 +295,6 @@ body {
     font-weight: normal;
     cursor: pointer;
     white-space: nowrap;
-}
-
-.submit-btn:hover {
-    background: #008F10;
-}
-
-/* efek fokus tombol */
-button:focus-visible {
-    outline: 2px solid #1877F2;
-    outline-offset: 3px;
 }
 
 /* responsive: smartphone */

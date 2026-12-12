@@ -94,10 +94,6 @@ body {
     white-space: nowrap;
 }
 
-.add-btn:hover {
-    background: #0866D6;
-}
-
 /* form untuk mengatur nomor whatsapp editor */
 .whatsapp-form {
     display: flex;
@@ -173,11 +169,6 @@ body {
     opacity: 1;
 }
 
-.whatsapp-form input[type="tel"]:focus {
-    border-color: #25D366;
-    outline: none;
-}
-
 /* tombol untuk menyimpan nomor whatsapp */
 .whatsapp-btn {
     flex-shrink: 0;
@@ -192,11 +183,6 @@ body {
     font-size: 12px;
     cursor: pointer;
     white-space: nowrap;
-}
-
-.whatsapp-btn:hover {
-    background: #008F10;
-    border-color: #008F10;
 }
 
 /* form untuk mengatur username instagram editor */
@@ -229,11 +215,6 @@ body {
     opacity: 1;
 }
 
-.instagram-form input[type="text"]:focus {
-    border-color: #E1306C;
-    outline: none;
-}
-
 /* tombol untuk menyimpan username instagram */
 .instagram-btn {
     flex-shrink: 0;
@@ -248,11 +229,6 @@ body {
     font-size: 12px;
     cursor: pointer;
     white-space: nowrap;
-}
-
-.instagram-btn:hover {
-    background: #C13584;
-    border-color: #C13584;
 }
 
 /* tombol untuk melihat halaman customer */
@@ -278,11 +254,6 @@ body {
     transition: background-color 0.2s, border-color 0.2s;
 }
 
-.customer-btn:hover {
-    background: #22262F;
-    border-color: #1877F2;
-}
-
 /* tombol untuk keluar dari halaman editor */
 .logout-btn {
     display: flex;
@@ -299,11 +270,6 @@ body {
     text-decoration: none;
     text-align: center;
     white-space: nowrap;
-}
-
-.logout-btn:hover {
-    background: #B92727;
-    border-color: #B92727;
 }
 
 /* bagian utama daftar jasa */
@@ -346,12 +312,6 @@ body {
 .search-input::placeholder {
     color: #A0A5B1;
     opacity: 1;
-}
-
-.search-input:focus {
-    color: #FFFFFF;
-    border: 1px solid #1877F2;
-    outline: none;
 }
 
 /* mengatur posisi pesan ketika hasil pencarian tidak ditemukan */
@@ -408,10 +368,6 @@ body {
     border-radius: 5px;
     border: 1px solid #383D49;
     cursor: pointer;
-}
-
-.portfolio-list img:hover {
-    opacity: 0.85;
 }
 
 /* pesan ketika gambar portofolio belum tersedia */
@@ -478,18 +434,6 @@ body {
     text-decoration: none;
 }
 
-.read-more-btn:hover,
-.read-more-btn:focus,
-.read-more-btn:active {
-    color: #5B9DFF;
-    text-decoration: none;
-}
-
-/* menghilangkan garis fokus pada tombol deskripsi */
-.read-more-btn:focus-visible {
-    outline: none;
-}
-
 /* popup untuk menampilkan deskripsi jasa secara lengkap */
 .description-modal {
     display: none;
@@ -546,12 +490,6 @@ body {
     cursor: pointer;
 }
 
-.description-modal-close:hover,
-.description-modal-close:active {
-    background: #383D49;
-    border-color: #383D49;
-}
-
 /* judul popup deskripsi jasa */
 .description-modal-title {
     padding: 24px 24px 10px;
@@ -606,17 +544,9 @@ body {
     color: #171717;
 }
 
-.edit-btn:hover {
-    background: #D9AF0F;
-}
-
 /* tombol untuk menghapus jasa */
 .delete-btn {
     background: #D93636;
-}
-
-.delete-btn:hover {
-    background: #B92727;
 }
 
 /* pesan ketika data jasa kosong atau hasil pencarian tidak ditemukan */
@@ -711,20 +641,6 @@ body {
     font-size: 30px;
     line-height: 1;
     cursor: pointer;
-}
-
-/* efek abu-abu saat tombol x preview diarahkan atau ditekan */
-.lightbox-close:hover,
-.lightbox-close:active {
-    background: #383D49;
-    border-color: #383D49;
-}
-
-/* mengatur tampilan fokus pada tautan dan tombol */
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid #1877F2;
-    outline-offset: 3px;
 }
 
 /* menyesuaikan tampilan pada layar sedang */

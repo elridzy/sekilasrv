@@ -5,14 +5,6 @@
     box-sizing: border-box;
 }
 
-/* menghilangkan seluruh outline dan efek fokus biru */
-*:focus,
-*:focus-visible,
-*:active {
-    outline: none !important;
-    box-shadow: none !important;
-}
-
 /* mengatur elemen yang disembunyikan */
 [hidden] {
     display: none !important;
@@ -110,11 +102,6 @@ body {
     color: #777E8B;
 }
 
-/* mempertahankan border input saat dipilih */
-.management-form input:focus {
-    border-color: #383D49;
-}
-
 /* pengaturan dasar tombol dan link */
 button,
 a {
@@ -142,14 +129,6 @@ a {
     white-space: nowrap;
 }
 
-/* efek hover tombol tambah dan simpan */
-.submit-btn:hover,
-.submit-btn:focus,
-.submit-btn:active {
-    background: #0F65D4;
-    border-color: #0F65D4;
-}
-
 /* tombol batal edit */
 .cancel-edit-btn {
     display: inline-flex;
@@ -165,14 +144,6 @@ a {
     border-radius: 7px;
     text-align: center;
     white-space: nowrap;
-}
-
-/* efek hover tombol batal edit */
-.cancel-edit-btn:hover,
-.cancel-edit-btn:focus,
-.cancel-edit-btn:active {
-    background: #22262F;
-    border-color: #383D49;
 }
 
 /* tombol navigasi di sidebar */
@@ -207,14 +178,6 @@ a {
     text-align: center;
 }
 
-/* efek hover dan fokus tombol customer */
-.back-btn:hover,
-.back-btn:focus,
-.back-btn:active {
-    background: #22262F;
-    border-color: #383D49;
-}
-
 /* tombol navigasi daftar dan statistik */
 .statistics-btn {
     display: inline-flex;
@@ -229,14 +192,6 @@ a {
     border-radius: 7px;
     text-align: center;
     white-space: normal;
-}
-
-/* efek hover dan fokus tombol navigasi */
-.statistics-btn:hover,
-.statistics-btn:focus,
-.statistics-btn:active {
-    background: #22262F;
-    border-color: #383D49;
 }
 
 /* menandai tombol navigasi yang sedang aktif */
@@ -317,13 +272,6 @@ a {
 /* warna teks placeholder pencarian */
 .search-input::placeholder {
     color: #777E8B;
-}
-
-/* mempertahankan border normal saat kolom dipilih */
-.search-input:focus,
-.search-input:hover,
-.search-input:active {
-    border-color: #383D49;
 }
 
 /* pesan kategori jasa tidak ditemukan */
@@ -431,31 +379,16 @@ a {
     color: white;
 }
 
-/* efek hover tombol kelola jasa */
-.manage-btn:hover {
-    background: #008F10;
-}
-
 /* tombol edit kategori jasa */
 .edit-btn {
     background: #F0C419;
     color: #171717;
 }
 
-/* efek hover tombol edit */
-.edit-btn:hover {
-    background: #D9AF0F;
-}
-
 /* tombol hapus kategori jasa */
 .delete-btn {
     background: #D93636;
     color: white;
-}
-
-/* efek hover tombol hapus */
-.delete-btn:hover {
-    background: #B92727;
 }
 
 /* pesan ketika daftar kategori jasa kosong */
@@ -514,11 +447,6 @@ a {
     -moz-appearance: none;
 }
 
-/* mempertahankan border pilihan pengurutan */
-.statistics-sort select:focus {
-    border-color: #383D49;
-}
-
 /* informasi statistik */
 .statistics-info {
     display: flex;
@@ -565,11 +493,6 @@ a {
     color: #FFFFFF;
     font-size: 11px;
     white-space: nowrap;
-}
-
-/* efek hover tombol reset */
-.reset-statistics-btn:hover {
-    background: #B92727;
 }
 
 /* penyesuaian tampilan tablet */

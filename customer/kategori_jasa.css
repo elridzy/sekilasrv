@@ -80,25 +80,6 @@ body {
     transition: border-color 0.2s;
 }
 
-/* menghilangkan outline dan warna aktif yang menetap */
-.statistics-btn:focus,
-.statistics-btn:focus-visible,
-.statistics-btn.active {
-    outline: none;
-    box-shadow: none;
-    border-color: #383D49;
-}
-
-/* efek hover tombol navigasi */
-.statistics-btn:hover {
-    border-color: #1877F2;
-}
-
-/* efek ketika tombol ditekan */
-.statistics-btn:active {
-    border-color: #1877F2;
-}
-
 /* bagian konten sebelah kanan */
 .main-content {
     display: flex;
@@ -175,11 +156,6 @@ body {
     color: #777E8B;
 }
 
-/* efek fokus input pencarian */
-.search-input:focus {
-    border-color: #1877F2;
-}
-
 /* pembungkus seluruh item kategori */
 .category-items {
     display: flex;
@@ -241,11 +217,6 @@ body {
     text-decoration: none;
     white-space: nowrap;
     transition: background-color 0.2s;
-}
-
-/* efek hover tombol katalog jasa */
-.detail-btn:hover {
-    background: #0F65D4;
 }
 
 /* desain pesan informasi */
@@ -330,11 +301,6 @@ body {
     border-bottom: 1.5px solid #FFFFFF;
     transform: rotate(45deg);
     pointer-events: none;
-}
-
-/* efek fokus pilihan pengurutan */
-.statistics-sort select:focus {
-    border-color: #1877F2;
 }
 
 /* daftar statistik */

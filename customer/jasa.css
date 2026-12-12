@@ -118,31 +118,16 @@ body {
     border-color: #1877F2;
 }
 
-.back-btn:hover {
-    background: #0866D6;
-    border-color: #0866D6;
-}
-
 /* tombol whatsapp editor */
 .whatsapp-btn {
     background: #00AA13;
     border-color: #00AA13;
 }
 
-.whatsapp-btn:hover {
-    background: #008F10;
-    border-color: #008F10;
-}
-
 /* tombol instagram editor */
 .instagram-btn {
     background: #E1306C;
     border-color: #E1306C;
-}
-
-.instagram-btn:hover {
-    background: #C13584;
-    border-color: #C13584;
 }
 
 /* ukuran logo pada tombol kontak */
@@ -196,13 +181,6 @@ body {
     opacity: 1;
 }
 
-/* indikator fokus input pencarian */
-.search-input:focus {
-    color: #FFFFFF;
-    border: 1px solid #1877F2;
-    outline: none;
-}
-
 /* daftar kartu jasa */
 .service-list {
     display: grid;
@@ -247,10 +225,6 @@ body {
     border-radius: 5px;
     border: 1px solid #383D49;
     cursor: pointer;
-}
-
-.portfolio-list img:hover {
-    opacity: 0.85;
 }
 
 /* pesan ketika gambar belum tersedia */
@@ -317,18 +291,6 @@ body {
     text-decoration: none;
 }
 
-.read-more-btn:hover,
-.read-more-btn:focus,
-.read-more-btn:active {
-    color: #5B9DFF;
-    text-decoration: none;
-}
-
-/* menghilangkan garis fokus pada tombol deskripsi */
-.read-more-btn:focus-visible {
-    outline: none;
-}
-
 /* popup untuk menampilkan deskripsi jasa secara lengkap */
 .description-modal {
     display: none;
@@ -381,21 +343,6 @@ body {
     -webkit-appearance: none;
     outline: none;
     box-shadow: none;
-}
-
-/* efek hover dan saat tombol x ditekan */
-.description-modal-close:hover,
-.description-modal-close:active {
-    background: #383D49;
-    color: #FFFFFF;
-    border-color: #383D49;
-}
-
-/* menghilangkan garis fokus tombol x */
-.description-modal-close:focus,
-.description-modal-close:focus-visible {
-    outline: none !important;
-    box-shadow: none !important;
 }
 
 /* judul popup deskripsi jasa */
@@ -519,24 +466,8 @@ body {
     cursor: pointer;
 }
 
-/* efek hover dan saat tombol x ditekan */
-.lightbox-close:hover,
-.lightbox-close:active {
-    background: #383D49;
-    border-color: #383D49;
-}
-
-/* mengatur tampilan fokus pada tautan dan tombol */
-a:focus-visible,
-button:focus-visible {
-    outline: 2px solid #1877F2;
-    outline-offset: 3px;
-}
-
 /* menghilangkan outline dan border popup deskripsi */
-.description-modal-content,
-.description-modal-content:focus,
-.description-modal-content:focus-visible {
+.description-modal-content {
     outline: none !important;
     border: none !important;
     box-shadow: none !important;
