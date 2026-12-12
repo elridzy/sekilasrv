@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Beranda</title>
+    <title>Welcome</title>
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="main.css">
@@ -26,7 +26,7 @@
                 </h1>
 
                 <p class="description">
-                    Menyediakan informasi jasa untuk kebutuhan desain anda.
+                    Menyediakan katalog jasa editing untuk kebutuhan desain
                 </p>
 
             </div>

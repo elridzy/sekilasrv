@@ -131,7 +131,7 @@ function e($nilai)
     <div class="page-container">
 
         <!-- satu kartu utama pengelolaan kategori jasa -->
-        <div class="content-container">
+        <div class="content-container" id="contentContainer">
 
             <!-- sidebar pengelolaan kategori jasa -->
             <aside class="management-sidebar">
@@ -224,7 +224,7 @@ function e($nilai)
                         class="statistics-btn"
                         id="btnStatistik"
                     >
-                        Lihat Statistik Kunjungan
+                        Statistik Kunjungan
                     </a>
 
                     <a
@@ -256,22 +256,26 @@ function e($nilai)
 
                             <h2>Daftar Kategori Jasa</h2>
 
-                            <div class="search-container">
+                            <?php if (!empty($daftarKategori)): ?>
 
-                                <input
-                                    type="text"
-                                    id="searchKategori"
-                                    class="search-input"
-                                    placeholder="🔍 Cari kategori jasa"
-                                    autocomplete="off"
-                                >
+                                <div class="search-container">
 
-                            </div>
+                                    <input
+                                        type="text"
+                                        id="searchKategori"
+                                        class="search-input"
+                                        placeholder="🔍 Cari kategori jasa"
+                                        autocomplete="off"
+                                    >
 
-                            <!-- pesan jika pencarian tidak menemukan kategori -->
-                            <p class="empty-message search-empty" id="searchEmpty" hidden>
-                                Kategori jasa tidak ditemukan
-                            </p>
+                                </div>
+
+                                <!-- pesan jika pencarian tidak menemukan kategori -->
+                                <p class="empty-message search-empty" id="searchEmpty" hidden>
+                                    Kategori jasa tidak ditemukan
+                                </p>
+
+                            <?php endif; ?>
 
                         </div>
 
@@ -344,7 +348,7 @@ function e($nilai)
 
                             <!-- pesan ketika belum ada kategori jasa -->
                             <p class="empty-message">
-                                Belum ada kategori jasa yang tersedia.
+                                Kategori jasa belum tersedia
                             </p>
 
                         <?php endif; ?>
@@ -408,7 +412,7 @@ function e($nilai)
                                             action="dashboard.php"
                                             method="POST"
                                             class="reset-statistics-form"
-                                            onsubmit="return confirm('Apakah anda ingin mereset statistik kunjungan ini?')"
+                                            onsubmit="return confirm('Apakah anda ingin mereset statistik ini?')"
                                         >
 
                                             <input
@@ -429,7 +433,7 @@ function e($nilai)
                                                 value="1"
                                                 class="reset-statistics-btn"
                                             >
-                                                Reset Kunjungan
+                                                Reset Statistik
                                             </button>
 
                                         </form>
@@ -444,7 +448,7 @@ function e($nilai)
 
                             <!-- pesan jika belum ada kategori -->
                             <p class="empty-message">
-                                Belum ada statistik kunjungan.
+                                Statistik kunjungan belum tersedia
                             </p>
 
                         <?php endif; ?>
@@ -463,6 +467,7 @@ function e($nilai)
     <script>
 
         // mengambil elemen tampilan
+        const contentContainer = document.getElementById('contentContainer');
         const categoryList = document.getElementById('categoryList');
         const statisticsPage = document.getElementById('statisticsPage');
         const managementLayout = document.getElementById('managementLayout');
@@ -470,6 +475,15 @@ function e($nilai)
 
         const btnKategori = document.getElementById('btnKategori');
         const btnStatistik = document.getElementById('btnStatistik');
+
+        // mempertahankan tinggi container utama
+        requestAnimationFrame(function () {
+
+            const tinggiContainer = contentContainer.getBoundingClientRect().height;
+
+            contentContainer.style.height = tinggiContainer + 'px';
+
+        });
 
         // mengganti tampilan daftar kategori dan statistik
         function gantiTampilan(halaman) {

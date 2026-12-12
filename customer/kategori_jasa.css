@@ -5,6 +5,11 @@
     box-sizing: border-box;
 }
 
+/* mengatur elemen yang disembunyikan */
+[hidden] {
+    display: none !important;
+}
+
 /* desain dasar halaman */
 body {
     font-family: Arial, Helvetica, sans-serif;
@@ -23,7 +28,7 @@ body {
     align-items: center;
 }
 
-/* pembatas seluruh konten */
+/* satu kartu utama kategori jasa */
 .content-container {
     display: grid;
     grid-template-columns: 220px minmax(0, 460px);
@@ -39,103 +44,123 @@ body {
     border-radius: 12px;
 }
 
-/* bagian navigasi sebelah kiri */
+/* sidebar kategori jasa */
 .management-sidebar {
     display: flex;
     flex-direction: column;
     align-self: stretch;
+    gap: 20px;
     width: 100%;
     min-width: 0;
-    gap: 20px;
-    padding-right: 22px;
+    padding: 0 22px 0 0;
     border-right: 1px solid #383D49;
 }
 
-/* kumpulan tombol navigasi */
+/* tombol navigasi di sidebar */
 .management-right {
     display: flex;
     flex-direction: column;
-    gap: 12px;
+    align-items: stretch;
+    gap: 16px;
     width: 100%;
 }
 
-/* tombol navigasi */
+/* tombol navigasi daftar dan statistik */
 .statistics-btn {
-    display: flex;
+    display: inline-flex;
     justify-content: center;
     align-items: center;
     width: 100%;
     min-height: 38px;
     padding: 10px 12px;
     background: #22262F;
+    color: #FFFFFF;
     border: 1px solid #383D49;
     border-radius: 7px;
-    color: #FFFFFF;
+    text-align: center;
     font-family: inherit;
     font-size: 13px;
-    text-align: center;
+    white-space: normal;
     cursor: pointer;
-    outline: none;
-    box-shadow: none;
-    transition: border-color 0.2s;
 }
 
-/* bagian konten sebelah kanan */
+/* menandai tombol navigasi yang sedang aktif */
+.statistics-btn.active {
+    background: #1877F2;
+    border-color: #1877F2;
+    color: #FFFFFF;
+}
+
+/* bagian konten utama */
 .main-content {
     display: flex;
     justify-content: flex-start;
-    align-items: flex-start;
+    align-items: stretch;
     width: 100%;
     min-width: 0;
 }
 
-/* kartu kategori dan statistik */
+/* bagian utama daftar dan statistik */
 .category-card {
     display: flex;
     flex-direction: column;
     width: 100%;
     max-width: 460px;
     min-width: 0;
+    padding: 0;
+    background: transparent;
+    border: none;
+    border-radius: 0;
 }
 
 /* bagian header halaman */
 .card-header {
     width: 100%;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
 }
 
 /* judul halaman */
 .title {
     color: #FFFFFF;
-    font-size: 23px;
+    font-size: 20px;
     font-weight: 600;
 }
 
-/* daftar kategori */
+/* bagian daftar kategori jasa */
 .category-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
     width: 100%;
+    min-width: 0;
+    margin-top: 0;
 }
 
-/* bagian pencarian kategori */
+/* susunan judul dan pencarian kategori jasa */
 .category-list-header {
-    position: relative;
     display: flex;
     flex-direction: column;
-    align-items: stretch;
+    align-items: flex-start;
     gap: 12px;
     width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: 16px;
+    position: relative;
 }
 
-/* pembungkus input pencarian */
-.search-container {
+/* judul daftar kategori jasa dan statistik */
+.category-list-header h2,
+.statistics-header h2 {
+    color: #FFFFFF;
+    font-size: 20px;
+    font-weight: 600;
+}
+
+/* container pencarian kategori jasa */
+.search-container,
+.statistics-sort {
+    display: block;
     width: 100%;
+    flex: 0 0 100%;
 }
 
-/* input pencarian kategori */
+/* kolom pencarian kategori jasa */
 .search-input {
     display: block;
     width: 100%;
@@ -148,36 +173,67 @@ body {
     font-family: inherit;
     font-size: 14px;
     outline: none;
-    transition: border-color 0.2s;
+    transition: none;
 }
 
-/* warna placeholder pencarian */
+/* warna teks placeholder pencarian */
 .search-input::placeholder {
     color: #777E8B;
 }
 
-/* pembungkus seluruh item kategori */
-.category-items {
+/* pesan kategori jasa tidak ditemukan */
+.search-empty {
+    position: absolute;
+    top: calc(100% + 16px);
+    left: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    min-height: 76px;
+    margin: 0;
+    padding: 20px;
+}
+
+/* susunan daftar kategori jasa dan statistik */
+.category-items,
+.statistics-list {
     display: flex;
     flex-direction: column;
     gap: 12px;
     width: 100%;
 }
 
-/* desain setiap item kategori */
-.category-item {
+/* mempertahankan area dan ukuran daftar kategori */
+.category-items {
+    position: relative;
+    align-items: stretch;
+}
+
+/* menjaga ukuran setiap kartu kategori */
+.category-items .category-item {
+    flex: 0 0 auto;
+    width: 100%;
+    min-width: 0;
+}
+
+/* menyamakan ukuran dasar setiap baris */
+.category-item,
+.statistics-item {
     display: flex;
     justify-content: space-between;
     align-items: center;
     gap: 16px;
-    min-height: 64px;
+    width: 100%;
+    min-height: 76px;
     padding: 16px;
     background: #22262F;
     border: 1px solid #383D49;
     border-radius: 8px;
 }
 
-/* bagian informasi kategori */
+/* container informasi kategori jasa */
 .category-info {
     display: flex;
     align-items: center;
@@ -186,7 +242,7 @@ body {
     gap: 5px;
 }
 
-/* nama kategori */
+/* nama kategori jasa */
 .category-name {
     color: #F3F4F6;
     font-size: 15px;
@@ -194,7 +250,7 @@ body {
     overflow-wrap: anywhere;
 }
 
-/* container tombol detail kategori */
+/* container tombol detail kategori jasa */
 .category-actions {
     display: flex;
     align-items: center;
@@ -229,45 +285,40 @@ body {
 }
 
 /* pesan kategori kosong atau kesalahan */
-.empty-message {
+.empty-message,
+.statistics-empty {
     width: 100%;
-    padding: 15px;
+    padding: 20px;
     background: #22262F;
     border: 1px solid #383D49;
     border-radius: 8px;
-    color: #FFFFFF;
-    font-size: 14px;
-    line-height: 1.6;
+    color: #A0A5B1;
+    font-size: 16px;
     text-align: center;
+    line-height: 1.6;
 }
 
-/* pesan pencarian tidak ditemukan */
-.search-empty {
-    position: absolute;
-    top: calc(100% + 16px);
-    left: 0;
-    z-index: 1;
-    margin-top: 0;
-}
-
-/* menyembunyikan elemen yang tidak aktif */
-[hidden] {
-    display: none !important;
-}
-
-/* tampilan statistik kunjungan */
+/* halaman statistik kunjungan */
 .statistics-view {
     display: flex;
     flex-direction: column;
-    gap: 12px;
     width: 100%;
+    min-width: 0;
+    gap: 0;
+}
+
+/* bagian judul statistik */
+.statistics-header {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 16px;
 }
 
 /* pilihan pengurutan statistik */
 .statistics-sort {
-    position: relative;
     width: 100%;
-    margin-bottom: 4px;
+    margin-bottom: 16px;
 }
 
 /* kolom pilihan pengurutan */
@@ -275,8 +326,12 @@ body {
     display: block;
     width: 100%;
     height: 43px;
-    padding: 0 32px 0 14px;
+    padding: 0 35px 0 14px;
     background-color: #22262F;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: right 12px center;
+    background-size: 12px;
     border: 1px solid #383D49;
     border-radius: 7px;
     color: #FFFFFF;
@@ -289,46 +344,14 @@ body {
     -moz-appearance: none;
 }
 
-/* tanda panah dropdown */
-.statistics-sort::after {
-    content: "";
-    position: absolute;
-    top: 17px;
-    right: 15px;
-    width: 6px;
-    height: 6px;
-    border-right: 1.5px solid #FFFFFF;
-    border-bottom: 1.5px solid #FFFFFF;
-    transform: rotate(45deg);
-    pointer-events: none;
-}
-
-/* daftar statistik */
-.statistics-list {
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-    width: 100%;
-}
-
-/* item statistik */
-.statistics-item {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 16px;
-    width: 100%;
-    min-height: 64px;
-    padding: 16px;
-    border: 1px solid #383D49;
-    border-radius: 8px;
-    background: #22262F;
-}
-
 /* informasi statistik */
 .statistics-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
     flex: 1;
     min-width: 0;
+    gap: 6px;
 }
 
 /* nama kategori pada statistik */
@@ -336,6 +359,7 @@ body {
     margin: 0;
     color: #F3F4F6;
     font-size: 15px;
+    font-weight: 500;
     overflow-wrap: anywhere;
 }
 
@@ -343,11 +367,11 @@ body {
 .statistics-count {
     display: block;
     flex-shrink: 0;
-    margin-left: auto;
+    margin: 0;
     color: #A0A5B1;
     font-size: 14px;
     font-weight: 600;
-    text-align: right;
+    text-align: left;
     white-space: nowrap;
 }
 
@@ -356,22 +380,34 @@ body {
 
     .content-container {
         grid-template-columns: 200px minmax(0, 1fr);
+        gap: 20px;
+        padding: 22px;
+    }
+
+    .management-sidebar {
+        padding-right: 18px;
+    }
+
+    /* menyamakan tinggi baris kategori dan statistik */
+    .category-item,
+    .statistics-item {
+        min-height: 99px;
+    }
+
+    /* menyesuaikan tinggi pesan pencarian */
+    .search-empty {
+        min-height: 99px;
     }
 
     .category-item {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
-        min-height: 99px;
     }
 
     .category-actions {
         justify-content: flex-start;
         width: 100%;
-    }
-
-    .statistics-item {
-        min-height: 99px;
     }
 
 }
@@ -387,45 +423,60 @@ body {
     }
 
     .content-container {
-        grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 18px;
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+        padding: 22px 16px;
     }
 
     .management-sidebar {
-        padding-right: 0;
-        padding-bottom: 18px;
+        padding: 0 0 22px;
         border-right: none;
         border-bottom: 1px solid #383D49;
     }
 
+    /* susunan tombol navigasi smartphone */
     .management-right {
         flex-direction: row;
         flex-wrap: wrap;
+        gap: 16px;
     }
 
-    .statistics-btn {
+    .management-right .statistics-btn {
         flex: 1;
-        justify-content: center;
-        text-align: center;
+        width: auto;
+        min-height: 36px;
+        padding: 8px 7px;
+        font-size: 10px;
+    }
+
+    .main-content {
+        width: 100%;
     }
 
     .category-card {
+        width: 100%;
         max-width: 100%;
     }
 
     .title {
-        font-size: 21px;
+        font-size: 18px;
+    }
+
+    /* menyamakan tinggi dan padding kedua jenis baris */
+    .category-item,
+    .statistics-item {
+        min-height: 99px;
+        padding: 16px;
     }
 
     .category-item {
         align-items: flex-start;
         flex-direction: column;
         gap: 12px;
-        min-height: 99px;
     }
 
     .category-actions {
+        justify-content: flex-start;
         width: 100%;
     }
 
@@ -438,7 +489,16 @@ body {
     .statistics-item {
         align-items: center;
         flex-direction: row;
-        min-height: 99px;
+        gap: 10px;
+    }
+
+    .statistics-info {
+        flex: 1;
+        min-width: 0;
+    }
+
+    .statistics-header h2 {
+        font-size: 18px;
     }
 
 }

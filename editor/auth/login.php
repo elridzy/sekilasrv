@@ -6,7 +6,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Login Editor</title>
+    <title>Login</title>
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="login.css">
@@ -39,7 +39,7 @@
                             type="text"
                             id="username"
                             name="username"
-                            placeholder="Masukkan username"
+                            placeholder="username"
                             autocomplete="username"
                             maxlength="30"
                             aria-label="Username"
@@ -53,7 +53,7 @@
                             type="password"
                             id="password"
                             name="password"
-                            placeholder="Masukkan password"
+                            placeholder="password"
                             autocomplete="current-password"
                             aria-label="Password"
                             required

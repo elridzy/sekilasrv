@@ -3,7 +3,7 @@
 // menghubungkan halaman dengan database
 require_once '../database/db_koneksi.php';
 
-// mengambil data kategori jasa beserta jumlah kunjungan
+// mengambil seluruh daftar kategori beserta jumlah kunjungan
 try {
 
     $query = $pdo->query("
@@ -17,11 +17,11 @@ try {
         order by kj.id_kategori_jasa asc
     ");
 
-    $kategori_jasa = $query->fetchAll(PDO::FETCH_ASSOC);
+    $daftarKategori = $query->fetchAll(PDO::FETCH_ASSOC);
 
 } catch (PDOException $e) {
 
-    $kategori_jasa = [];
+    $daftarKategori = [];
     $error = true;
 
 }
@@ -53,165 +53,175 @@ function e($nilai)
 <body>
 
     <!-- container utama halaman -->
-    <main class="page-container">
+    <div class="page-container">
 
-        <!-- container konten -->
-        <section class="content-container">
+        <!-- satu kartu utama kategori jasa -->
+        <div class="content-container" id="contentContainer">
 
-            <!-- navigasi sebelah kiri -->
+            <!-- sidebar kategori jasa -->
             <aside class="management-sidebar">
 
+                <!-- tombol navigasi -->
                 <div class="management-right">
 
-                    <!-- tombol daftar kategori jasa -->
                     <button
                         type="button"
                         class="statistics-btn active"
-                        id="showCategories"
+                        id="btnKategori"
                     >
                         Daftar Kategori Jasa
                     </button>
 
-                    <!-- tombol statistik kunjungan -->
                     <button
                         type="button"
                         class="statistics-btn"
-                        id="showStatistics"
+                        id="btnStatistik"
                     >
-                        Lihat Statistik Kunjungan
+                        Statistik Kunjungan
                     </button>
 
                 </div>
 
             </aside>
 
-            <!-- konten sebelah kanan -->
-            <div class="main-content">
+            <!-- bagian utama halaman -->
+            <main class="main-content">
 
-                <section class="category-card">
+                <div class="category-card" id="categoryCard">
 
-                    <!-- bagian judul halaman -->
-                    <div class="card-header">
+                    <!-- tampilan daftar kategori jasa -->
+                    <div class="category-list" id="categoryList">
 
-                        <h1 class="title" id="pageTitle">
-                            Daftar Kategori Jasa
-                        </h1>
+                        <!-- judul dan pencarian kategori jasa -->
+                        <div class="category-list-header">
 
-                    </div>
+                            <h2>Daftar Kategori Jasa</h2>
 
-                    <?php if (!isset($error)): ?>
+                            <?php if (!isset($error) && !empty($daftarKategori)): ?>
 
-                        <?php if (!empty($kategori_jasa)): ?>
+                                <div class="search-container">
 
-                            <!-- tampilan daftar kategori jasa -->
-                            <div class="category-list" id="categoryView">
-
-                                <!-- bagian pencarian kategori -->
-                                <div class="category-list-header">
-
-                                    <div class="search-container">
-
-                                        <input
-                                            type="text"
-                                            id="searchKategori"
-                                            class="search-input"
-                                            placeholder="🔍 Cari kategori jasa"
-                                            autocomplete="off"
-                                        >
-
-                                    </div>
-
-                                    <!-- pesan jika kategori tidak ditemukan -->
-                                    <p class="empty-message search-empty" id="searchEmpty" hidden>
-                                        Kategori jasa tidak ditemukan
-                                    </p>
+                                    <input
+                                        type="text"
+                                        id="searchKategori"
+                                        class="search-input"
+                                        placeholder="🔍 Cari kategori jasa"
+                                        autocomplete="off"
+                                    >
 
                                 </div>
 
-                                <!-- daftar kategori -->
-                                <div class="category-items" id="categoryItems">
+                                <!-- pesan jika pencarian tidak menemukan kategori -->
+                                <p class="empty-message search-empty" id="searchEmpty" hidden>
+                                    Kategori jasa tidak ditemukan
+                                </p>
 
-                                    <?php $nomor = 1; ?>
+                            <?php endif; ?>
 
-                                    <?php foreach ($kategori_jasa as $kategori): ?>
+                        </div>
 
-                                        <!-- kartu kategori jasa -->
-                                        <div
-                                            class="category-item"
-                                            data-nomor="<?= $nomor ?>"
-                                        >
+                        <?php if (!isset($error) && !empty($daftarKategori)): ?>
 
-                                            <!-- informasi kategori jasa -->
-                                            <div class="category-info">
+                            <!-- daftar kategori jasa -->
+                            <div class="category-items" id="categoryItems">
 
-                                                <h2 class="category-name">
-                                                    <?= e($kategori['nama_kategori']) ?>
-                                                </h2>
+                                <?php foreach ($daftarKategori as $kategori): ?>
 
-                                            </div>
+                                    <!-- kartu kategori jasa -->
+                                    <div class="category-item">
 
-                                            <!-- tombol menuju katalog jasa -->
-                                            <div class="category-actions">
+                                        <!-- informasi kategori jasa -->
+                                        <div class="category-info">
 
-                                                <a
-                                                    href="jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
-                                                    class="detail-btn"
-                                                >
-                                                    Lihat Jasa
-                                                </a>
-
-                                            </div>
+                                            <p class="category-name">
+                                                <?= e($kategori['nama_kategori']) ?>
+                                            </p>
 
                                         </div>
 
-                                        <?php $nomor++; ?>
+                                        <!-- tombol menuju katalog jasa -->
+                                        <div class="category-actions">
 
-                                    <?php endforeach; ?>
+                                            <a
+                                                href="jasa.php?id_kategori_jasa=<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                                class="detail-btn"
+                                            >
+                                                Lihat Jasa
+                                            </a>
 
-                                </div>
+                                        </div>
+
+                                    </div>
+
+                                <?php endforeach; ?>
 
                             </div>
 
-                            <!-- tampilan statistik kunjungan -->
-                            <div class="statistics-view" id="statisticsView" hidden>
+                        <?php elseif (isset($error)): ?>
 
-                                <!-- pilihan pengurutan statistik -->
-                                <div class="statistics-sort">
+                            <!-- pesan jika terjadi kesalahan database -->
+                            <p class="empty-message">
+                                Terjadi kesalahan saat mengambil data kategori jasa.
+                            </p>
 
-                                    <select id="sortStatistics">
+                        <?php else: ?>
 
-                                        <option value="default">Default</option>
-                                        <option value="highest">Kunjungan Terbanyak</option>
-                                        <option value="lowest">Kunjungan Terdikit</option>
+                            <!-- pesan ketika belum ada kategori jasa -->
+                            <p class="empty-message">
+                                Kategori jasa belum tersedia
+                            </p>
 
-                                    </select>
+                        <?php endif; ?>
 
-                                </div>
+                    </div>
 
-                                <!-- daftar statistik -->
-                                <div class="statistics-list" id="statisticsList">
+                    <!-- tampilan statistik kunjungan -->
+                    <div
+                        class="statistics-view"
+                        id="statisticsView"
+                        hidden
+                    >
 
-                                    <?php $nomorStatistik = 0; ?>
+                        <div class="statistics-header">
 
-                                    <?php foreach ($kategori_jasa as $kategori): ?>
+                            <h2>Statistik Kunjungan</h2>
 
-                                        <!-- informasi kunjungan setiap kategori -->
-                                        <div
-                                            class="statistics-item"
-                                            data-kunjungan="<?= (int) $kategori['jumlah_kunjungan'] ?>"
-                                            data-urutan="<?= $nomorStatistik ?>"
-                                        >
+                        </div>
 
-                                            <!-- nama kategori -->
-                                            <div class="statistics-info">
+                        <?php if (!isset($error) && !empty($daftarKategori)): ?>
 
-                                                <p class="statistics-name">
-                                                    <?= e($kategori['nama_kategori']) ?>
-                                                </p>
+                            <!-- pilihan pengurutan statistik -->
+                            <div class="statistics-sort">
 
-                                            </div>
+                                <select id="sortStatistics">
 
-                                            <!-- jumlah kunjungan -->
+                                    <option value="default">Default</option>
+                                    <option value="highest">Kunjungan Terbanyak</option>
+                                    <option value="lowest">Kunjungan Terdikit</option>
+
+                                </select>
+
+                            </div>
+
+                            <!-- daftar statistik -->
+                            <div class="statistics-list" id="statisticsList">
+
+                                <?php foreach ($daftarKategori as $kategori): ?>
+
+                                    <!-- informasi kunjungan setiap kategori -->
+                                    <div
+                                        class="statistics-item"
+                                        data-jumlah="<?= (int) $kategori['jumlah_kunjungan'] ?>"
+                                        data-id="<?= (int) $kategori['id_kategori_jasa'] ?>"
+                                    >
+
+                                        <!-- informasi kategori dan jumlah kunjungan -->
+                                        <div class="statistics-info">
+
+                                            <p class="statistics-name">
+                                                <?= e($kategori['nama_kategori']) ?>
+                                            </p>
+
                                             <span class="statistics-count">
                                                 <?= number_format((int) $kategori['jumlah_kunjungan'], 0, ',', '.') ?>
                                                 kunjungan
@@ -219,251 +229,189 @@ function e($nilai)
 
                                         </div>
 
-                                        <?php $nomorStatistik++; ?>
+                                    </div>
 
-                                    <?php endforeach; ?>
-
-                                </div>
+                                <?php endforeach; ?>
 
                             </div>
+
+                        <?php elseif (isset($error)): ?>
+
+                            <!-- pesan jika terjadi kesalahan database -->
+                            <p class="empty-message">
+                                Terjadi kesalahan saat mengambil data statistik.
+                            </p>
 
                         <?php else: ?>
 
-                            <!-- pesan ketika belum ada kategori jasa -->
-                            <div class="message empty-message">
-                                Belum ada kategori jasa yang tersedia.
-                            </div>
+                            <!-- pesan jika belum ada kategori -->
+                            <p class="empty-message statistics-empty">
+                                Statistik kunjungan belum tersedia
+                            </p>
 
                         <?php endif; ?>
 
-                    <?php else: ?>
+                    </div>
 
-                        <!-- pesan jika terjadi kesalahan database -->
-                        <div class="message empty-message">
-                            Terjadi kesalahan saat mengambil data kategori jasa.
-                        </div>
+                </div>
 
-                    <?php endif; ?>
+            </main>
 
-                </section>
+        </div>
 
-            </div>
+    </div>
 
-        </section>
-
-    </main>
-
-    <!-- fitur pencarian, perpindahan tampilan, dan pengurutan -->
+    <!-- fitur navigasi, pencarian, dan pengurutan statistik -->
     <script>
 
-        // mengambil elemen navigasi dan halaman
-        const showCategories = document.getElementById('showCategories');
-        const showStatistics = document.getElementById('showStatistics');
-        const categoryView = document.getElementById('categoryView');
+        // mengambil elemen tampilan
+        const contentContainer = document.getElementById('contentContainer');
+        const categoryCard = document.getElementById('categoryCard');
+        const categoryList = document.getElementById('categoryList');
         const statisticsView = document.getElementById('statisticsView');
-        const pageTitle = document.getElementById('pageTitle');
-        const categoryCard = document.querySelector('.category-card');
-        const cardHeader = document.querySelector('.card-header');
+
+        const btnKategori = document.getElementById('btnKategori');
+        const btnStatistik = document.getElementById('btnStatistik');
+
+        // mengatur tinggi tampilan kategori dan statistik
+        function aturTinggiContainer() {
+
+            // memeriksa elemen tampilan
+            if (!categoryCard || !categoryList || !statisticsView) {
+                return;
+            }
+
+            // menyimpan kondisi tampilan sebelumnya
+            const kategoriTersembunyi = categoryList.hidden;
+            const statistikTersembunyi = statisticsView.hidden;
+
+            // menghapus tinggi minimum sebelumnya
+            categoryCard.style.minHeight = '0';
+
+            // menampilkan daftar kategori untuk pengukuran
+            categoryList.hidden = false;
+            statisticsView.hidden = true;
+
+            const tinggiKategori = categoryList.offsetHeight;
+
+            // menampilkan statistik untuk pengukuran
+            categoryList.hidden = true;
+            statisticsView.hidden = false;
+
+            const tinggiStatistik = statisticsView.offsetHeight;
+
+            // mengambil tinggi tampilan terbesar
+            const tinggiMaksimal = Math.max(
+                tinggiKategori,
+                tinggiStatistik
+            );
+
+            // menetapkan tinggi minimum kartu utama
+            categoryCard.style.minHeight = tinggiMaksimal + 'px';
+
+            // mengembalikan kondisi tampilan sebelumnya
+            categoryList.hidden = kategoriTersembunyi;
+            statisticsView.hidden = statistikTersembunyi;
+
+        }
+
+        // mengganti tampilan daftar kategori dan statistik
+        function gantiTampilan(halaman) {
+
+            // menampilkan daftar kategori
+            if (halaman === 'kategori') {
+
+                categoryList.hidden = false;
+                statisticsView.hidden = true;
+
+                btnKategori.classList.add('active');
+                btnStatistik.classList.remove('active');
+
+            }
+
+            // menampilkan statistik
+            else {
+
+                categoryList.hidden = true;
+                statisticsView.hidden = false;
+
+                btnKategori.classList.remove('active');
+                btnStatistik.classList.add('active');
+
+            }
+
+        }
+
+        // navigasi daftar kategori
+        btnKategori.addEventListener('click', function () {
+
+            gantiTampilan('kategori');
+
+        });
+
+        // navigasi statistik
+        btnStatistik.addEventListener('click', function () {
+
+            gantiTampilan('statistik');
+
+        });
 
         // mengambil elemen pencarian kategori
         const searchKategori = document.getElementById('searchKategori');
         const categoryItems = document.getElementById('categoryItems');
         const searchEmpty = document.getElementById('searchEmpty');
 
+        // menjalankan pencarian berdasarkan nama kategori
+        if (searchKategori && categoryItems && searchEmpty) {
+
+            // menyimpan seluruh kategori dalam urutan awal
+            const daftarItemAwal = Array.from(
+                categoryItems.querySelectorAll('.category-item')
+            );
+
+            // menyimpan tinggi awal daftar kategori
+            const tinggiAwal = categoryItems.offsetHeight;
+            categoryItems.style.minHeight = tinggiAwal + 'px';
+
+            searchKategori.addEventListener('input', function () {
+
+                // mengambil kata kunci pencarian
+                const kataKunci = this.value.toLowerCase().trim();
+
+                // menghitung jumlah kategori yang cocok
+                let jumlahCocok = 0;
+
+                // memeriksa setiap kategori tanpa mengubah urutannya
+                daftarItemAwal.forEach(function (item) {
+
+                    const namaKategori = item
+                        .querySelector('.category-name')
+                        .textContent
+                        .toLowerCase()
+                        .trim();
+
+                    // memeriksa kecocokan nama kategori
+                    const cocok = namaKategori.includes(kataKunci);
+
+                    // menyembunyikan kategori yang tidak cocok
+                    item.hidden = !cocok;
+
+                    if (cocok) {
+                        jumlahCocok++;
+                    }
+
+                });
+
+                // menampilkan pesan jika kategori tidak ditemukan
+                searchEmpty.hidden = jumlahCocok > 0;
+
+            });
+
+        }
+
         // mengambil elemen pengurutan statistik
         const sortStatistics = document.getElementById('sortStatistics');
         const statisticsList = document.getElementById('statisticsList');
-
-        // menyimpan tinggi minimum tampilan
-        let tinggiKonten = 0;
-
-        // menjalankan pencarian kategori
-        function jalankanPencarian() {
-
-            if (!searchKategori || !categoryItems || !searchEmpty) {
-                return;
-            }
-
-            // mengambil kata kunci pencarian
-            const kataKunci = searchKategori.value.toLowerCase().trim();
-
-            // mengambil seluruh item kategori
-            const daftarItem = categoryItems.querySelectorAll('.category-item');
-
-            // menghitung kategori yang ditemukan
-            let jumlahDitemukan = 0;
-
-            // memeriksa setiap kategori
-            daftarItem.forEach(function (item) {
-
-                // mengambil nomor kategori
-                const nomorKategori = item.dataset.nomor;
-
-                // mengambil nama kategori
-                const namaKategori = item
-                    .querySelector('.category-name')
-                    .textContent
-                    .toLowerCase()
-                    .trim();
-
-                // mencocokkan nomor atau nama kategori
-                const cocokNomor = nomorKategori === kataKunci;
-                const cocokNama = namaKategori.includes(kataKunci);
-
-                // menampilkan kategori yang sesuai
-                if (cocokNomor || cocokNama) {
-
-                    item.style.display = '';
-
-                    jumlahDitemukan++;
-
-                } else {
-
-                    item.style.display = 'none';
-
-                }
-
-            });
-
-            // mempertahankan pembungkus daftar kategori
-            categoryItems.style.display = 'flex';
-
-            // menampilkan pesan jika kategori tidak ditemukan
-            searchEmpty.hidden = jumlahDitemukan > 0;
-
-        }
-
-        // menghitung tinggi tampilan kategori dan statistik
-        function aturTinggiContainer() {
-
-            if (!categoryView || !statisticsView || !categoryCard) {
-                return;
-            }
-
-            // menyimpan kondisi tampilan sebelumnya
-            const kategoriTersembunyi = categoryView.hidden;
-            const statistikTersembunyi = statisticsView.hidden;
-
-            // menghapus tinggi minimum sebelumnya
-            categoryView.style.minHeight = '0';
-            categoryCard.style.minHeight = '0';
-
-            // menampilkan seluruh kategori untuk pengukuran
-            categoryView.hidden = false;
-            statisticsView.hidden = true;
-
-            // menampilkan semua item kategori
-            const daftarItem = categoryItems
-                ? Array.from(categoryItems.querySelectorAll('.category-item'))
-                : [];
-
-            daftarItem.forEach(function (item) {
-                item.style.display = '';
-            });
-
-            if (categoryItems) {
-                categoryItems.style.display = 'flex';
-            }
-
-            if (searchEmpty) {
-                searchEmpty.hidden = true;
-            }
-
-            // menghitung tinggi seluruh daftar kategori
-            const tinggiKategori = categoryView.offsetHeight;
-
-            // menampilkan statistik untuk pengukuran
-            categoryView.hidden = true;
-            statisticsView.hidden = false;
-
-            // menghitung tinggi seluruh statistik
-            const tinggiStatistik = statisticsView.offsetHeight;
-
-            // mengambil tinggi konten terbesar
-            tinggiKonten = Math.max(
-                tinggiKategori,
-                tinggiStatistik
-            );
-
-            // menetapkan tinggi minimum tampilan kategori
-            categoryView.style.minHeight = tinggiKonten + 'px';
-
-            // menghitung tinggi header beserta jaraknya
-            const tinggiHeader = cardHeader
-                ? cardHeader.offsetHeight +
-                  parseFloat(getComputedStyle(cardHeader).marginBottom)
-                : 0;
-
-            // menetapkan tinggi minimum kartu utama
-            categoryCard.style.minHeight =
-                (tinggiHeader + tinggiKonten) + 'px';
-
-            // mengembalikan kondisi tampilan sebelumnya
-            categoryView.hidden = kategoriTersembunyi;
-            statisticsView.hidden = statistikTersembunyi;
-
-            // mengembalikan hasil pencarian sebelumnya
-            jalankanPencarian();
-
-        }
-
-        // mengatur perpindahan tampilan kategori dan statistik
-        function tampilkanHalaman(halaman) {
-
-            if (!categoryView || !statisticsView || !pageTitle) {
-                return;
-            }
-
-            if (halaman === 'kategori') {
-
-                // menampilkan daftar kategori jasa
-                categoryView.hidden = false;
-                statisticsView.hidden = true;
-
-                pageTitle.textContent = 'Daftar Kategori Jasa';
-
-                showCategories.classList.add('active');
-                showStatistics.classList.remove('active');
-
-            } else {
-
-                // menampilkan statistik kunjungan
-                categoryView.hidden = true;
-                statisticsView.hidden = false;
-
-                pageTitle.textContent = 'Statistik Kunjungan';
-
-                showCategories.classList.remove('active');
-                showStatistics.classList.add('active');
-
-            }
-
-        }
-
-        // menjalankan tombol daftar kategori jasa
-        if (showCategories) {
-
-            showCategories.addEventListener('click', function () {
-                tampilkanHalaman('kategori');
-            });
-
-        }
-
-        // menjalankan tombol statistik kunjungan
-        if (showStatistics) {
-
-            showStatistics.addEventListener('click', function () {
-                tampilkanHalaman('statistik');
-            });
-
-        }
-
-        // menjalankan pencarian ketika mengetik
-        if (searchKategori) {
-
-            searchKategori.addEventListener('input', jalankanPencarian);
-
-        }
 
         // menjalankan pengurutan statistik
         if (sortStatistics && statisticsList) {
@@ -481,21 +429,21 @@ function e($nilai)
                 // mengurutkan statistik sesuai pilihan
                 daftarStatistik.sort(function (a, b) {
 
-                    const jumlahA = Number(a.dataset.kunjungan);
-                    const jumlahB = Number(b.dataset.kunjungan);
+                    const jumlahA = Number(a.dataset.jumlah);
+                    const jumlahB = Number(b.dataset.jumlah);
 
-                    const urutanA = Number(a.dataset.urutan);
-                    const urutanB = Number(b.dataset.urutan);
+                    const idA = Number(a.dataset.id);
+                    const idB = Number(b.dataset.id);
 
                     if (pilihan === 'highest') {
-                        return jumlahB - jumlahA || urutanA - urutanB;
+                        return jumlahB - jumlahA || idA - idB;
                     }
 
                     if (pilihan === 'lowest') {
-                        return jumlahA - jumlahB || urutanA - urutanB;
+                        return jumlahA - jumlahB || idA - idB;
                     }
 
-                    return urutanA - urutanB;
+                    return idA - idB;
 
                 });
 
@@ -511,18 +459,14 @@ function e($nilai)
         // menghitung tinggi setelah seluruh halaman dimuat
         window.addEventListener('load', function () {
 
-            requestAnimationFrame(function () {
-                aturTinggiContainer();
-            });
+            requestAnimationFrame(aturTinggiContainer);
 
         });
 
         // menghitung ulang tinggi ketika ukuran layar berubah
         window.addEventListener('resize', function () {
 
-            requestAnimationFrame(function () {
-                aturTinggiContainer();
-            });
+            requestAnimationFrame(aturTinggiContainer);
 
         });
 
