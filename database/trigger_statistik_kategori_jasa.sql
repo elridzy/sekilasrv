@@ -18,3 +18,4 @@ for each row
 execute function buat_statistik_kategori();
 
 -- trigger berjalan otomatis ketika kategori jasa baru ditambahkan
+-- lokasi pemanggilan: editor/kategori_jasa/proses_tambah.php

@@ -50,7 +50,7 @@
                     <!-- input password editor -->
                     <div class="form-group">
                         <input
-                            type="password"
+                            type="text"
                             id="password"
                             name="password"
                             placeholder="password"
