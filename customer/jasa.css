@@ -42,11 +42,9 @@ body {
     align-items: center;
     column-gap: 20px;
     row-gap: 15px;
-    width: fit-content;
-    max-width: 100%;
+    width: 100%;
     min-width: 0;
     padding: 20px;
-    margin: 0 auto;
     background: #1E222B;
     border: 1px solid #383D49;
     border-radius: 7px;
@@ -80,11 +78,11 @@ body {
 /* kelompok tombol di sebelah kanan judul */
 .action-buttons {
     display: flex;
-    justify-content: flex-start;
+    justify-content: flex-end;
     align-items: center;
     flex-wrap: wrap;
     gap: 12px;
-    margin-left: 0;
+    margin-left: auto;
     min-width: 0;
 }
 
@@ -181,7 +179,17 @@ body {
     opacity: 1;
 }
 
-/* daftar kartu jasa */
+/* mengatur posisi pesan ketika hasil pencarian tidak ditemukan */
+#search-empty {
+    position: absolute;
+    top: 57px;
+    left: 50%;
+    z-index: 1;
+    width: var(--card-width);
+    transform: translateX(-50%);
+}
+
+/* daftar kartu jasa dengan lima kartu dalam satu baris */
 .service-list {
     display: grid;
     grid-template-columns: repeat(5, minmax(0, 1fr));
@@ -248,7 +256,7 @@ body {
 }
 
 .service-header h3 {
-    font-size: 19px;
+    font-size: 15px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
@@ -291,7 +299,7 @@ body {
     text-decoration: none;
 }
 
-/* popup untuk menampilkan deskripsi jasa secara lengkap */
+/* popup untuk menampilkan deskripsi jasa */
 .description-modal {
     display: none;
     position: fixed;
@@ -303,156 +311,45 @@ body {
     background: rgba(0, 0, 0, 0.8);
 }
 
+/* pembungkus kotak deskripsi dan tombol x */
+.description-modal-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    width: 100%;
+    max-width: 95%;
+    max-height: 90%;
+    gap: 8px;
+}
+
 /* kotak yang menampilkan deskripsi jasa */
 .description-modal-content {
     display: flex;
-    position: relative;
     flex-direction: column;
     width: 100%;
     max-width: 600px;
     max-height: 80vh;
     background: #1E222B;
-    border: none;
+    border: 1px solid #383D49;
     border-radius: 7px;
     overflow: hidden;
-    outline: none;
-    box-shadow: none;
 }
 
-/* tombol x di pojok kanan atas popup */
-.description-modal-close {
-    display: flex;
-    position: absolute;
-    top: 12px;
-    right: 12px;
-    z-index: 2;
-    justify-content: center;
-    align-items: center;
-    width: 36px;
-    height: 36px;
-    padding: 0;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
-    border-radius: 5px;
-    font-family: Arial, Helvetica, sans-serif;
-    font-size: 27px;
-    line-height: 1;
-    cursor: pointer;
-    appearance: none;
-    -webkit-appearance: none;
-    outline: none;
-    box-shadow: none;
-}
-
-/* judul popup deskripsi jasa */
+/* judul popup deskripsi */
 .description-modal-title {
-    padding: 24px 60px 10px 24px;
+    padding: 12px;
     color: #FFFFFF;
-    font-size: 20px;
-    font-weight: 600;
-    border: none;
-}
-
-/* isi deskripsi jasa secara lengkap */
-.description-modal-body {
-    padding: 10px 24px 24px;
-    color: #D5D9E1;
-    font-size: 16px;
-    line-height: 1.8;
-    white-space: pre-wrap;
-    text-align: justify;
-    overflow-y: auto;
-    overflow-wrap: anywhere;
-    border: none;
-}
-
-/* pesan ketika data jasa kosong atau tidak ditemukan */
-.empty-message {
-    width: 100%;
-    padding: 15px 20px;
-    background: #1E222B;
-    border: 1px solid #303642;
-    border-radius: 8px;
+    font-size: 18px;
     text-align: center;
 }
 
-.empty-message h3 {
-    color: #A0A5B1;
-    font-size: 18px;
-    font-weight: normal;
-    line-height: 1.5;
-}
-
-/* mengatur posisi pesan hasil pencarian */
-#search-empty {
-    position: absolute;
-    top: 57px;
-    left: 50%;
-    z-index: 1;
-    width: var(--card-width);
-    transform: translateX(-50%);
-}
-
-/* menyesuaikan lebar pesan ketika belum ada jasa */
-#empty-message {
-    width: var(--card-width);
-    max-width: 100%;
-    margin: 0 auto;
-    padding: 18px 20px;
-}
-
-/* tampilan lightbox */
-.lightbox {
-    display: none;
-    position: fixed;
-    inset: 0;
-    z-index: 9999;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.9);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
-
-/* pembungkus gambar dan tombol tutup */
-.lightbox-wrapper {
-    display: flex;
-    flex-direction: row;
-    justify-content: center;
-    align-items: flex-start;
-    gap: 8px;
-    max-width: 95%;
-    max-height: 90%;
-}
-
-/* pembungkus gambar preview */
-.lightbox-content {
+/* tombol x di luar pojok kanan atas kotak deskripsi */
+.description-modal-close {
     display: flex;
     justify-content: center;
     align-items: center;
-    max-width: calc(100% - 48px);
-    max-height: 90vh;
-}
-
-/* ukuran gambar di dalam preview */
-.lightbox-content img {
-    display: block;
-    max-width: min(85vw, calc(95vw - 56px));
-    max-height: 85vh;
-    width: auto;
-    height: auto;
-    object-fit: contain;
-    border-radius: 5px;
-}
-
-/* tombol tutup lightbox */
-.lightbox-close {
-    display: flex;
     flex: 0 0 40px;
-    justify-content: center;
-    align-items: center;
     width: 40px;
     height: 40px;
     padding: 0;
@@ -466,16 +363,115 @@ body {
     cursor: pointer;
 }
 
-/* menghilangkan outline dan border popup deskripsi */
-.description-modal-content {
-    outline: none !important;
-    border: none !important;
-    box-shadow: none !important;
+/* isi deskripsi jasa secara lengkap */
+.description-modal-body {
+    padding: 12px;
+    color: #D5D9E1;
+    font-size: 16px;
+    line-height: 1.8;
+    white-space: pre-wrap;
+    text-align: justify;
+    overflow-y: auto;
+    overflow-wrap: anywhere;
+    border: none;
+}
+
+/* pesan ketika data jasa kosong atau hasil pencarian tidak ditemukan */
+.empty-message {
+    width: 100%;
+    min-width: 0;
+    padding: 15px 20px;
+    background: #1E222B;
+    border: 1px solid #303642;
+    border-radius: 8px;
+    text-align: center;
+}
+
+/* mengatur ukuran teks pesan */
+.empty-message h3 {
+    max-width: 100%;
+    color: #FFFFFF;
+    font-size: 16px;
+    font-weight: normal;
+    line-height: 1.5;
+    white-space: normal;
+    overflow-wrap: break-word;
+    word-break: normal;
+}
+
+/* mengatur lebar dan posisi pesan ketika belum ada jasa */
+#empty-message {
+    width: var(--card-width);
+    max-width: 100%;
+    margin: 0 auto;
+}
+
+/* tampilan lightbox untuk memperbesar gambar */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* pembungkus gambar dan tombol x */
+.lightbox-wrapper {
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    max-width: 95%;
+    max-height: 90%;
+    gap: 8px;
+}
+
+/* pembungkus gambar preview dalam lightbox */
+.lightbox-content {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    max-width: calc(100% - 48px);
+    max-height: 90vh;
+}
+
+/* mengatur ukuran gambar dalam lightbox */
+.lightbox-content img {
+    display: block;
+    max-width: min(85vw, calc(95vw - 56px));
+    max-height: 85vh;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 5px;
+}
+
+/* tombol x di luar pojok kanan atas gambar */
+.lightbox-close {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 0 0 40px;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    background: #22262F;
+    color: #FFFFFF;
+    border: 1px solid #383D49;
+    border-radius: 5px;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size: 30px;
+    line-height: 1;
+    cursor: pointer;
 }
 
 /* menyesuaikan tampilan pada layar sedang */
 @media (max-width: 1200px) {
-
     .portfolio-content {
         --card-width: calc((100% - 36px) / 3);
     }
@@ -484,12 +480,10 @@ body {
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 18px;
     }
-
 }
 
 /* menyesuaikan tampilan pada layar tablet */
 @media (max-width: 900px) {
-
     .portfolio-content {
         --card-width: calc((100% - 15px) / 2);
     }
@@ -498,12 +492,10 @@ body {
         grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 15px;
     }
-
 }
 
 /* menyesuaikan tampilan pada layar dengan lebar maksimal 750px */
 @media (max-width: 750px) {
-
     .action-header {
         padding: 18px;
         gap: 12px;
@@ -516,12 +508,10 @@ body {
     .service-card {
         padding: 16px;
     }
-
 }
 
 /* menyesuaikan tampilan pada smartphone */
 @media (max-width: 600px) {
-
     .portfolio-content {
         --card-width: 100%;
     }
@@ -571,12 +561,6 @@ body {
         margin-bottom: 15px;
     }
 
-    .search-input,
-    #search-empty,
-    #empty-message {
-        width: 100%;
-    }
-
     .service-list {
         grid-template-columns: 1fr;
         gap: 15px;
@@ -586,9 +570,9 @@ body {
         padding: 16px;
     }
 
-    /* menyesuaikan ukuran teks pada smartphone */
+    /* menyesuaikan ukuran teks jasa pada smartphone */
     .service-header h3 {
-        font-size: 18px;
+        font-size: 15px;
     }
 
     .service-info {
@@ -608,29 +592,28 @@ body {
         padding: 12px;
     }
 
+    .description-modal-wrapper {
+        max-width: 100%;
+        gap: 6px;
+    }
+
     .description-modal-content {
         max-height: 85vh;
     }
 
     .description-modal-close {
-        top: 8px;
-        right: 8px;
+        flex-basis: 36px;
         width: 36px;
         height: 36px;
         font-size: 27px;
     }
 
-    .description-modal-title {
-        padding: 20px 55px 10px 20px;
-        font-size: 18px;
-    }
-
     .description-modal-body {
-        padding: 10px 20px 20px;
+        padding: 12px;
         font-size: 15px;
     }
 
-    /* menyesuaikan posisi lightbox pada smartphone */
+    /* menyesuaikan tampilan lightbox pada smartphone */
     .lightbox {
         padding: 10px;
     }
@@ -651,12 +634,10 @@ body {
         max-height: 85vh;
     }
 
-    /* menyesuaikan tombol tutup lightbox */
     .lightbox-close {
         flex-basis: 36px;
         width: 36px;
         height: 36px;
         font-size: 27px;
     }
-
 }

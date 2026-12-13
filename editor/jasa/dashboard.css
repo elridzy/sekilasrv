@@ -391,7 +391,7 @@ body {
 }
 
 .service-header h3 {
-    font-size: 19px;
+    font-size: 15px;
     line-height: 1.5;
     overflow-wrap: anywhere;
 }
@@ -741,7 +741,7 @@ body {
 
     /* menyesuaikan ukuran teks jasa pada smartphone */
     .service-header h3 {
-        font-size: 18px;
+        font-size: 15px;
     }
 
     .service-info {
