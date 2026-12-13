@@ -157,28 +157,6 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="dashboard.css">
 
-    <!-- mengatur posisi dan ukuran tombol tutup popup -->
-    <style>
-        .description-modal-content {
-            position: relative;
-        }
-
-        .description-modal-close {
-            position: absolute;
-            top: 12px;
-            right: 12px;
-            width: 36px;
-            height: 36px;
-            padding: 0;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 28px;
-            line-height: 1;
-            cursor: pointer;
-        }
-    </style>
-
 </head>
 
 <body>
@@ -240,7 +218,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             type="tel"
                             id="no_wa"
                             name="no_wa"
-                            placeholder="No WA Editor"
+                            placeholder="Nomor WhatsApp"
                             value="<?= e($editor['no_wa'] ?? '') ?>"
                             pattern="\+?[0-9]{8,15}"
                             maxlength="16"
@@ -288,7 +266,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                             type="text"
                             id="username_ig"
                             name="username_ig"
-                            placeholder="Instagram Editor"
+                            placeholder="Username Instagram"
                             value="<?= e($editor['username_ig'] ?? '') ?>"
                             maxlength="30"
                             required
@@ -333,7 +311,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                         type="text"
                         id="search-input"
                         class="search-input"
-                        placeholder="🔍 Cari jasa yang ingin dikelola"
+                        placeholder="🔍 Cari jasa"
                         autocomplete="off"
                     >
 
@@ -433,7 +411,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
                                                 data-deskripsi="<?= e($jasa['deskripsi_jasa']) ?>"
                                                 onclick="bukaDeskripsi(this)"
                                             >
-                                                Lihat Deskripsi Jasa
+                                                Deskripsi Jasa
                                             </button>
 
                                         </p>
@@ -526,8 +504,24 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
     <!-- popup untuk menampilkan deskripsi jasa secara lengkap -->
     <div class="description-modal" id="description-modal">
 
-        <!-- kotak isi deskripsi -->
-        <div class="description-modal-content">
+        <!-- pembungkus kontainer deskripsi dan tombol tutup -->
+        <div class="description-modal-wrapper">
+
+            <!-- kotak isi deskripsi -->
+            <div class="description-modal-content">
+
+                <!-- judul popup deskripsi -->
+                <h2 class="description-modal-title">
+                    Deskripsi Jasa
+                </h2>
+
+                <!-- tempat menampilkan deskripsi lengkap -->
+                <div
+                    class="description-modal-body"
+                    id="deskripsi-lengkap"
+                ></div>
+
+            </div>
 
             <!-- tombol untuk menutup popup deskripsi -->
             <button
@@ -538,17 +532,6 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
             >
                 &times;
             </button>
-
-            <!-- judul popup deskripsi -->
-            <h2 class="description-modal-title">
-                Deskripsi Jasa
-            </h2>
-
-            <!-- tempat menampilkan deskripsi lengkap -->
-            <div
-                class="description-modal-body"
-                id="deskripsi-lengkap"
-            ></div>
 
         </div>
 

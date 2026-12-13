@@ -200,7 +200,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
                         id="deskripsi"
                         name="deskripsi"
                         rows="5"
-                        placeholder="Deskripsi Jasa (Opsional)"
+                        placeholder="Deskripsi Jasa"
                     ><?= e($old['deskripsi'] ?? '') ?></textarea>
 
                 </div>

@@ -222,7 +222,7 @@ $gambar_awal = !empty($jasa['portofolio'])
                         id="deskripsi"
                         name="deskripsi"
                         rows="5"
-                        placeholder="Deskripsi Jasa (Opsional)"
+                        placeholder="Deskripsi Jasa"
                     ><?= e($jasa['deskripsi_jasa']) ?></textarea>
 
                 </div>
