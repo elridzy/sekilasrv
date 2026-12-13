@@ -67,6 +67,7 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
 
     <!-- menghubungkan halaman dengan file css -->
     <link rel="stylesheet" href="tambah.css">
+    <link rel="stylesheet" href="../../theme/theme.css">
 
 </head>
 
@@ -335,6 +336,9 @@ unset($_SESSION['error_jasa'], $_SESSION['old_jasa']);
         });
 
     </script>
+
+    <!-- menerapkan tema halaman -->
+    <script src="../../theme/theme.js"></script>
 
 </body>
 

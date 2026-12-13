@@ -97,6 +97,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="jasa.css">
+    <link rel="stylesheet" href="../theme/theme.css">
 
 </head>
 
@@ -550,6 +551,9 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
         });
 
     </script>
+
+    <!-- menerapkan tema yang tersimpan -->
+    <script src="../theme/theme.js"></script>
 
 </body>
 

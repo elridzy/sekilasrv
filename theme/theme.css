@@ -1,0 +1,23 @@
+/* pengaturan warna dark mode */
+:root {
+    --bg: #171A21;
+    --container: #1E222B;
+    --border: #383D49;
+    --text: #FFFFFF;
+    --text-secondary: #A0A5B1;
+    --input: #22262F;
+    --icon-bg: #303540;
+    --button-text: #F3F4F6;
+}
+
+/* pengaturan warna light mode */
+[data-theme="light"] {
+    --bg: #F1F3F8;
+    --container: #FFFFFF;
+    --border: #D5DAE4;
+    --text: #202633;
+    --text-secondary: #697386;
+    --input: #F5F6F9;
+    --icon-bg: #E9EDF4;
+    --button-text: #202633;
+}

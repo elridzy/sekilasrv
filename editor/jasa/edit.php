@@ -75,6 +75,7 @@ $gambar_awal = !empty($jasa['portofolio'])
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="edit.css">
+    <link rel="stylesheet" href="../../theme/theme.css">
 
 </head>
 
@@ -372,6 +373,9 @@ $gambar_awal = !empty($jasa['portofolio'])
         });
 
     </script>
+
+    <!-- menghubungkan javascript tema -->
+    <script src="../../theme/theme.js"></script>
 
 </body>
 

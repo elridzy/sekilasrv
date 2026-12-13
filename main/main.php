@@ -10,9 +10,15 @@
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="../theme/theme.css">
 </head>
 
 <body>
+
+    <!-- tombol pergantian tema -->
+    <button type="button" id="theme-toggle" class="theme-toggle" aria-label="Ganti tema">
+        🌙
+    </button>
 
     <!-- container utama halaman -->
     <main class="main-container">
@@ -76,6 +82,9 @@
         </section>
 
     </main>
+
+    <!-- menghubungkan javascript tema -->
+    <script src="../theme/theme.js"></script>
 
 </body>
 

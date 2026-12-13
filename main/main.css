@@ -9,8 +9,8 @@
 body {
     min-height: 100vh;
     font-family: Arial, Helvetica, sans-serif;
-    background: #171A21;
-    color: #FFFFFF;
+    background: var(--bg);
+    color: var(--text);
 }
 
 /* container utama */
@@ -27,7 +27,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 50px;
-    background: #1E222B;
+    background: var(--container);
 }
 
 /* konten welcome */
@@ -38,7 +38,7 @@ body {
 /* judul utama */
 .title {
     margin-bottom: 20px;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 48px;
     font-weight: 600;
     line-height: 1.3;
@@ -53,7 +53,7 @@ body {
 
 /* deskripsi welcome */
 .description {
-    color: #A0A5B1;
+    color: var(--text-secondary);
     font-size: 18px;
     line-height: 1.7;
 }
@@ -66,7 +66,7 @@ body {
     justify-content: center;
     align-items: center;
     padding: 40px;
-    background: #171A21;
+    background: var(--bg);
 }
 
 /* kartu pilihan peran */
@@ -74,15 +74,15 @@ body {
     width: 100%;
     max-width: 430px;
     padding: 35px;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--container);
+    border: 1px solid var(--border);
     border-radius: 12px;
 }
 
 /* judul pilihan peran */
 .heading {
     margin-bottom: 25px;
-    color: #FFFFFF;
+    color: var(--text);
     font-size: 26px;
     font-weight: 600;
     text-align: center;
@@ -102,9 +102,9 @@ body {
     align-items: center;
     gap: 15px;
     padding: 18px;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 8px;
     text-align: left;
     text-decoration: none;
@@ -119,8 +119,8 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    background: #303540;
-    border: 1px solid #383D49;
+    background: var(--icon-bg);
+    border: 1px solid var(--border);
     border-radius: 7px;
     font-size: 23px;
 }
@@ -134,14 +134,33 @@ body {
 
 /* judul tombol */
 .btn-label {
-    color: #F3F4F6;
+    color: var(--text);
     font-size: 15px;
     font-weight: 600;
 }
 
 /* deskripsi tombol */
 .btn-sub {
-    color: #A0A5B1;
+    color: var(--text-secondary);
     font-size: 13px;
     line-height: 1.5;
+}
+
+/* tombol pergantian tema */
+.theme-toggle {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 42px;
+    height: 42px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: var(--icon-bg);
+    color: var(--text);
+    border: 1px solid var(--border);
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
 }

@@ -10,6 +10,7 @@
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="login.css">
+    <link rel="stylesheet" href="../../theme/theme.css">
 </head>
 
 <body>
@@ -50,7 +51,7 @@
                     <!-- input password editor -->
                     <div class="form-group">
                         <input
-                            type="text"
+                            type="password"
                             id="password"
                             name="password"
                             placeholder="password"
@@ -80,6 +81,9 @@
         </div>
 
     </div>
+
+    <!-- memuat pengaturan tema -->
+    <script src="../../theme/theme.js"></script>
 
     <!-- menangani proses login menggunakan javascript -->
     <script>

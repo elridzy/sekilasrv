@@ -8,8 +8,8 @@
 /* desain dasar halaman */
 body {
     font-family: Arial, Helvetica, sans-serif;
-    background: #171A21;
-    color: #FFFFFF;
+    background: var(--bg);
+    color: var(--text);
     min-height: 100vh;
 }
 
@@ -30,8 +30,8 @@ body {
     width: 100%;
     max-width: 520px;
     margin: 0 auto;
-    background: #1E222B;
-    border: 1px solid #383D49;
+    background: var(--container);
+    border: 1px solid var(--border);
     border-radius: 7px;
     padding: 25px;
 }
@@ -52,7 +52,7 @@ body {
 }
 
 .form-header p {
-    color: #A0A5B1;
+    color: var(--text-secondary);
     font-size: 14px;
     line-height: 1.5;
 }
@@ -75,9 +75,9 @@ body {
 .form-group input,
 .form-group textarea {
     width: 100%;
-    background: #22262F;
-    border: 1px solid #383D49;
-    color: #FFFFFF;
+    background: var(--input);
+    border: 1px solid var(--border);
+    color: var(--text);
     padding: 11px 12px;
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
@@ -88,7 +88,7 @@ body {
 /* warna tulisan placeholder */
 .form-group input::placeholder,
 .form-group textarea::placeholder {
-    color: #A0A5B1;
+    color: var(--text-secondary);
     opacity: 1;
 }
 
@@ -159,14 +159,14 @@ body {
     display: block;
     margin-top: 0;
     margin-bottom: 15px;
-    color: #A0A5B1;
+    color: var(--text-secondary);
     font-size: 11px;
     line-height: 1.5;
 }
 
 /* keterangan tambahan di bawah input */
 .form-group small {
-    color: #A0A5B1;
+    color: var(--text-secondary);
     font-size: 11px;
     line-height: 1.5;
 }
@@ -206,9 +206,9 @@ body {
     max-width: 300px;
     aspect-ratio: 16 / 9;
     object-fit: contain;
-    background: #1E222B;
+    background: var(--container);
     border-radius: 5px;
-    border: 1px solid #383D49;
+    border: 1px solid var(--border);
     cursor: pointer;
 }
 
@@ -266,9 +266,9 @@ body {
     width: 40px;
     height: 40px;
     padding: 0;
-    background: #22262F;
-    color: #FFFFFF;
-    border: 1px solid #383D49;
+    background: var(--input);
+    color: var(--text);
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-family: Arial, Helvetica, sans-serif;
     font-size: 30px;

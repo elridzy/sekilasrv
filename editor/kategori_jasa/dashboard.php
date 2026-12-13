@@ -122,6 +122,7 @@ function e($nilai)
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="../../theme/theme.css">
 
 </head>
 
@@ -637,6 +638,9 @@ function e($nilai)
         }
 
     </script>
+
+    <!-- menghubungkan javascript tema -->
+    <script src="../../theme/theme.js"></script>
 
 </body>
 

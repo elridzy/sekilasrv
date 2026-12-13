@@ -9,7 +9,7 @@ if (!isset($_SESSION['editor']) || !isset($_SESSION['id_editor'])) {
     exit;
 }
 
-// menghubungkan halaman dengan database
+// menghubungkan halaman dengan databasea
 require_once '../../database/db_koneksi.php';
 
 // mengamankan data sebelum ditampilkan
@@ -156,6 +156,7 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="../../theme/theme.css">
 
 </head>
 
@@ -730,6 +731,9 @@ $data_jasa = $stmt->fetchAll(PDO::FETCH_ASSOC);
         });
 
     </script>
+
+    <!-- menghubungkan javascript tema -->
+    <script src="../../theme/theme.js"></script>
 
 </body>
 

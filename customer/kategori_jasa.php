@@ -47,6 +47,7 @@ function e($nilai)
 
     <!-- menghubungkan file css -->
     <link rel="stylesheet" href="kategori_jasa.css">
+    <link rel="stylesheet" href="../theme/theme.css">
 
 </head>
 
@@ -471,6 +472,9 @@ function e($nilai)
         });
 
     </script>
+
+    <!-- menerapkan tema halaman -->
+    <script src="../theme/theme.js"></script>
 
 </body>
 
