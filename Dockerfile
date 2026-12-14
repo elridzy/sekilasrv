@@ -1,14 +1,14 @@
 FROM php:8.2-apache
 
-# Install ekstensi PostgreSQL untuk PHP (PDO & pgsql)
 RUN apt-get update && apt-get install -y libpq-dev \
     && docker-php-ext-install pdo pdo_pgsql pgsql \
     && rm -rf /var/lib/apt/lists/*
 
-# Salin seluruh kode proyek ke root web server Apache
 COPY . /var/www/html/
-
-# Pastikan hak akses folder dan file terbaca oleh Apache
 RUN chown -R www-data:www-data /var/www/html
 
-EXPOSE 80
+# Sesuaikan port Apache ke $PORT dari EthioDeploy (default 3000 / fallback 80)
+CMD sh -c "sed -i 's/Listen 80/Listen ${PORT:-3000}/' /etc/apache2/ports.conf && \
+    sed -i 's/:80>/:${PORT:-3000}>/' /etc/apache2/sites-available/000-default.conf && \
+    echo 'ServerName localhost' >> /etc/apache2/apache2.conf && \
+    exec apache2-foreground"
